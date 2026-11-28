@@ -42,7 +42,7 @@ Static HTML, no framework, no build step. Netlify publishes `prototype-ui/`.
 - `prototype-ui/customers.html`: customer service / file a claim. **Not yet redesigned**; same sync only.
 - `prototype-ui/assets/site.css`: the one shared stylesheet.
 - `prototype-ui/assets/site.js`: mobile menu, comparison calculator, contact form.
-- `prototype-ui/assets/img/`: published images, WebP only, two widths each.
+- `prototype-ui/assets/img/`: published images, WebP only, two widths each. The logo is the owner's `rap-logo-blue-arrow.png` from `C:/Newco/Logo/` (2026-11-28): `logo-*.webp` in the header, and `logo-light-*.webp` in the navy footer, an agent-made copy with the wordmark and tagline turned white.
 - `wireframes/home-wireframe.html`: the greyscale wireframe the home page was built from. Reference only; not published.
 - `deferred-pages/`: Newswire, Market Intelligence, Research, gated calculator, Admin. Parked.
 - `netlify.toml`: publish folder, no-index header, `/home.html` → `/` redirect.
