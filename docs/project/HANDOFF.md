@@ -49,7 +49,7 @@ Static HTML, no framework, no build step. Netlify publishes `prototype-ui/`.
 
 **The utility bar, header and footer are duplicated in the three HTML files.** Edit the HTML directly and keep the three in sync. The customers page deliberately differs: its header buttons are "Call Us" and "File a Claim".
 
-Links that matter: claims `https://www.5starservice.net/`; dealer login `https://portal.furniturerx.net/`; phone 1.800.732.5856; sales@raptns.com.
+Links that matter: claims `https://www.5starservice.net/`; dealer login `https://portal.furniturerx.net/#/dashboard`; phone 1.800.732.5856; sales@raptns.com.
 
 ## Home page as built (top to bottom)
 
@@ -118,7 +118,7 @@ Crop the region you changed with PIL and look at it. Check 1280 wide for desktop
 2. The reinsurance photo caption ("Generational wealth / Built one protection plan at a time, and passed on to the next generation.") is agent wording.
 3. (Closed, Decision 063: the rating chart and its note stay as they are.)
 4. FAQ "How and when am I paid?" covers Subscription only.
-5. Terms: Subscription is 30 days, Multi-Year is 1 to 10 years (Decision 063). The Multi-Year card still says "two to five years"; a copy change was suggested and awaits the owner's call.
+5. Terms: Subscription is 30 days, Multi-Year is 1 to 10 years (Decision 063). Applied 2026-11-28.
 6. Section position: the five challenges sit after Reinsurance. Moving them under the trust band was discussed and left.
 7. Real-phone review of the redesigned home page has not been reported back.
 
@@ -126,7 +126,7 @@ Crop the region you changed with PIL and look at it. Check 1280 wide for desktop
 
 8. Programs and Customers pages still have the pre-redesign body. Their figures, rating wording, product name and reinsurance description were aligned with Home on 2026-11-28 (Decision 063); the layout is still the old one.
 9. Customers page: the first FAQ still loads open (Home's are all collapsed); the owner was asked and has not answered.
-10. Placeholders remain on Programs (Basic and Premium coverage lists; what the dealer remits on Multi-Year) and Customers (how long a claim takes; how to check claim status).
+10. Placeholders remain on Programs (Basic and Premium coverage lists) and Customers (how long a claim takes; how to check claim status).
 
 **Before the site can go live**
 

@@ -824,7 +824,10 @@ Owner rulings after a three-page audit:
 - **Tenure:** "more than 15 years" everywhere. "Established 2012" and "since 2012" are removed.
 - **Reinsurance:** Programs uses the Home version (the dealer owns the reinsurance company and keeps the underwriting profit), not "a share".
 - **Rating chart:** stays as is, competitors anonymous, note unchanged. The point is the range; readers can check for themselves.
-- **Terms:** Subscription is 30 days; Multi-Year is 1 to 10 years. Copy changes pending owner approval.
+- **Terms:** Subscription is 30 days; Multi-Year is 1 to 10 years. Home Multi-Year card reads "one to ten years of coverage"; Programs table has a "Coverage term" row. The hero bullet and the calculator's 4-year example stay.
+- **Multi-Year remit:** never a figure. Each dealer's coverage differs and pricing is cost plus, so Programs shows "Build your own cost" with a "Get custom quote" link to the contact form.
+- **Dealer login:** links to `https://portal.furniturerx.net/#/dashboard`. The FurnitureRx name in that URL is accepted for now.
+- **"A rated and higher"** confirmed by the owner although one carrier is A-.
 - **Decline rate:** 70% everywhere (Multi-Year take rate 30%).
 - **Lamps:** minor coverage item; added to the Home card lists and the Programs chips. Drop it wherever it would cause a dangling wrap in a heading or subheading.
 
