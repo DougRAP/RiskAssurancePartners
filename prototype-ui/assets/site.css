@@ -70,9 +70,10 @@ img{max-width:100%;display:block}
 .hdr{position:sticky;top:0;z-index:20;background:var(--rap-paper);border-bottom:1px solid var(--rap-slate-200)}
 .hdr__in{display:flex;align-items:center;gap:var(--s-5);min-height:72px}
 .lockup{display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0}
+.lockup img{display:block;height:34px;width:auto}
 .lockup__mark{width:34px;height:34px;flex:0 0 34px;border-radius:var(--radius-sm);background:var(--rap-blue);display:grid;place-items:center}
 .lockup__name{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:-.01em;line-height:1.1;color:var(--rap-ink);white-space:nowrap}
-.nav{display:flex;align-items:center;gap:var(--s-5);margin-left:auto}
+.nav{display:flex;align-items:center;gap:var(--s-4);margin-left:auto}
 .nav a{text-decoration:none;font-size:15px;font-weight:500;color:var(--rap-slate-700);padding:8px 0;white-space:nowrap}
 .nav a:hover,.nav a[aria-current="page"]{color:var(--rap-ink)}
 .hdr__acts{display:flex;align-items:center;gap:var(--s-3)}
@@ -310,6 +311,8 @@ img{max-width:100%;display:block}
 .foot__legal{margin-top:var(--s-7);padding-top:var(--s-5);border-top:1px solid var(--rap-ink-700);font-size:13px;color:rgba(255,255,255,.55)}
 
 /* ---------- responsive ---------- */
+/* Narrow laptops: the header's second button would push the first off the edge. */
+@media (min-width:1121px) and (max-width:1200px){.hdr__acts .btn--ghost{display:none}}
 @media (max-width:1120px){
   :root{--margin:28px}
   .contact{grid-template-columns:1fr}
@@ -355,7 +358,7 @@ img{max-width:100%;display:block}
   .rate__row{grid-template-columns:1fr 44px;row-gap:6px}
   .rate__n{grid-column:1 / -1}
   .logos{grid-template-columns:1fr 1fr}
-  .lockup__name{font-size:16px}
+  .lockup img{height:26px}
   .hdr__acts .btn{padding:10px 12px;font-size:13px}
   .foot__cols{grid-template-columns:1fr}
 }
