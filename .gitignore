@@ -16,3 +16,6 @@ build/
 
 # Logs
 *.log
+
+# Owner trade knowledge: local only, never commit
+docs/project/PROGRAM_SELECTION_BACKGROUND.md

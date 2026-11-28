@@ -4,6 +4,8 @@
 **Next session's focus:** not yet stated by the owner. Ask, or continue down the list under "What is left" below.
 **Read first:** this file, then `docs/project/DECISIONS.md` entries 058–062. Older docs (MASTER_SPEC, LOCKED_WIREFRAME, IMPLEMENTATION_PLAN, AGENT_RULES phase gates) describe the August prototype and are superseded; where they conflict, the owner and the newer decisions win.
 
+**Programs page refactor (started 2026-11-28):** read `docs/project/PROGRAM_SELECTION_BACKGROUND.md` first. It is the owner's background on how dealers wrongly choose programs; it is context only and must not be published as site copy. The file is local only by owner ruling (git-ignored, never commit or push it); if it is missing on this machine, ask the owner. Agreed process: page purpose and content, then layout, then code.
+
 ## Scope rule from the owner
 
 **Website only.** The owner is answering a dealer RFP separately and has said twice not to bring it into this work. Do not reference it, plan around it, or justify choices with it.
