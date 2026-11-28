@@ -18,7 +18,7 @@ Risk Assurance Partners (RAP) sells furniture protection programs through retail
 
 Owner's priority order for the message: (1) protection programs that protect furniture from damage; (2) reinsurance that lets dealers build wealth; (3) Multi-Year and the new Subscription program. Appeal to dealer pain points. "Service is important but is not the deciding factor."
 
-Facts in use, all owner-supplied: Google rating 4.4; $19.99/month subscription paying the dealer $8 per payment with nothing to remit; A-rated underwriting; established 2012; millions served; claims handled in-house; "RAP Diamond" is the real plan name.
+Facts in use, all owner-supplied: Google rating 4.4; $19.99/month subscription paying the dealer $8 per payment with nothing to remit; underwriting "A.M. Best A rated and higher" (two carriers, A+ and A-); more than 15 years in business (do not print 2012); millions served; claims handled in-house; "RAP Diamond" is the real plan name.
 
 FurnitureRx (kiosk.furniturerx.net) is the owner's direct-to-consumer brand. Keep consumer kiosk **links** off the RAP site.
 
@@ -116,15 +116,15 @@ Crop the region you changed with PIL and look at it. Check 1280 wide for desktop
 
 1. The label "The RAP service difference" (service panel) and the eyebrow "Run the numbers" (calculator) are agent wording the owner has not confirmed.
 2. The reinsurance photo caption ("Generational wealth / Built one protection plan at a time, and passed on to the next generation.") is agent wording.
-3. The note under the rating chart still says "as published by Google, November 2026" although competitors are now anonymous.
+3. (Closed, Decision 063: the rating chart and its note stay as they are.)
 4. FAQ "How and when am I paid?" covers Subscription only.
-5. Wording differences the owner knows about and has not asked to change: Multi-Year card says "two to five years" while the hero bullet says "30 Days to 10 Years"; "70% to 75%" in the Subscription card versus a flat 70% in the calculator.
+5. Terms: Subscription is 30 days, Multi-Year is 1 to 10 years (Decision 063). The Multi-Year card still says "two to five years"; a copy change was suggested and awaits the owner's call.
 6. Section position: the five challenges sit after Reinsurance. Moving them under the trust band was discussed and left.
 7. Real-phone review of the redesigned home page has not been reported back.
 
 **Other pages (not started)**
 
-8. Programs and Customers pages still have the pre-redesign body. They say "A+" where Home says "A-rated", and Programs still shows the old "$250 × 72% = $180" margin illustration, which conflicts with the home calculator's $300 / $225.
+8. Programs and Customers pages still have the pre-redesign body. Their figures, rating wording, product name and reinsurance description were aligned with Home on 2026-11-28 (Decision 063); the layout is still the old one.
 9. Customers page: the first FAQ still loads open (Home's are all collapsed); the owner was asked and has not answered.
 10. Placeholders remain on Programs (Basic and Premium coverage lists; what the dealer remits on Multi-Year) and Customers (how long a claim takes; how to check claim status).
 

@@ -814,6 +814,20 @@ Owner: "there are no rules, we are free to design what we want." Supersedes the 
 - **How it works:** heading "Onboard and sell in three easy steps." Real screenshots (dealer portal, sign-up page, 5 Star Service) were tried and replaced by three AI-generated photos made from agent-written prompts. "RAP Diamond", shown in the second photo, is confirmed by the owner as the correct plan name.
 - **FAQ:** five answers supplied by Dan, then tidied by the agent with the owner's permission (tone, capitalisation, "all P.O.S. systems" softened). All rows collapsed on load.
 
+## Decision 063 - Site-Wide Consistency Rulings (2026-11-28, branch `ground-up`, merged as made)
+
+Owner rulings after a three-page audit:
+
+- **Multi-Year illustration:** $300 retail, $75 remit, $225 kept, on every page. The $250 x 72% = $180 figure is retired.
+- **Underwriting rating:** two carriers, one A+ and one A-. Site wording: "A.M. Best A rated and higher". "A+" is removed from Programs and Customers.
+- **Product name:** "Monthly Subscription Protection" everywhere. FurnitureRx is the B2C brand and must not appear as a product name on this B2B site, so dealers do not think RAP competes with them.
+- **Tenure:** "more than 15 years" everywhere. "Established 2012" and "since 2012" are removed.
+- **Reinsurance:** Programs uses the Home version (the dealer owns the reinsurance company and keeps the underwriting profit), not "a share".
+- **Rating chart:** stays as is, competitors anonymous, note unchanged. The point is the range; readers can check for themselves.
+- **Terms:** Subscription is 30 days; Multi-Year is 1 to 10 years. Copy changes pending owner approval.
+- **Decline rate:** 70% everywhere (Multi-Year take rate 30%).
+- **Lamps:** minor coverage item; added to the Home card lists and the Programs chips. Drop it wherever it would cause a dangling wrap in a heading or subheading.
+
 ## Open / Not Yet Decided
 
 The following remain intentionally unresolved:
