@@ -1,10 +1,70 @@
-# Session Handoff (v5)
+# Session Handoff (v6)
 
-**Written:** 2026-11-27, end of the home-page design session (2026-11-23 to 11-27).
-**Next session's focus:** not yet stated by the owner. Ask, or continue down the list under "What is left" below.
-**Read first:** this file, then `docs/project/DECISIONS.md` entries 058–062. Older docs (MASTER_SPEC, LOCKED_WIREFRAME, IMPLEMENTATION_PLAN, AGENT_RULES phase gates) describe the August prototype and are superseded; where they conflict, the owner and the newer decisions win.
+**Written:** 2026-11-29, end of the audit and Programs-hero session (2026-11-28 to 11-29).
+**Next session's focus (owner, 2026-11-29): complete the Programs page.** Follow "Programs page: state and plan" below.
+**Read first:** this file, then `docs/project/DECISIONS.md` entries 058–064, then `docs/project/PROGRAM_SELECTION_BACKGROUND.md`. Older docs (MASTER_SPEC, LOCKED_WIREFRAME, IMPLEMENTATION_PLAN, AGENT_RULES phase gates) describe the August prototype and are superseded; where they conflict, the owner and the newer decisions win.
 
-**Programs page refactor (started 2026-11-28):** read `docs/project/PROGRAM_SELECTION_BACKGROUND.md` first. It is the owner's background on how dealers wrongly choose programs; it is context only and must not be published as site copy. The file is local only by owner ruling (git-ignored, never commit or push it); if it is missing on this machine, ask the owner. Agreed process: page purpose and content, then layout, then code.
+**Background file:** `PROGRAM_SELECTION_BACKGROUND.md` is the owner's background on how dealers wrongly choose programs. It is context only and must not be published as site copy. It is local only by owner ruling (git-ignored, never commit or push it); if it is missing on this machine, ask the owner.
+
+## Programs page: state and plan
+
+**Agreed process:** page purpose and content, then layout (the owner may ask for a greyscale wireframe in `wireframes/` first), then code. On a design question, recommend with reasons and wait for the owner's call. The owner overruled the agent twice this session (headline wording, scrolling coverage boxes); give a straight recommendation, then build what is ruled.
+
+**Do not remove existing content unasked.** The agent dropped two placeholder boxes while adding tabs and had to restore them. If a change makes something look redundant, leave it and ask.
+
+**The two problems the page must solve (owner):**
+1. Retailers do not know how to choose a program, and the full explanation is too much to publish.
+2. Their first questions are framed by past experience with other programs. The page must meet those questions.
+Balance: enough detail to interest a B2B reader, not so much that they click away or that trade secrets are given away. Readers are B2B buyers on a desktop or laptop.
+
+### Built and published
+
+| Part | State |
+|---|---|
+| Hero | Done. Standard height, copy left, navy four-row page map right (`.pmap` in `site.css`). Headline "Protection programs, reinsurance and dealer services." Owner: "approve, but we may change it so stay flexible." Wireframe: `wireframes/programs-hero-wireframe.html`. |
+| Section 1 heading | "Choose your plans & coverage." (owner wording). Eyebrow still says "Step 1". |
+| Comparison table | Aligned with Decision 063. Layout unchanged. |
+| What's covered | Seven clickable buttons (Furniture, Adjustable beds, Mattress, Rugs, Outdoor, Lamps, OEM). Each shows two 280px scroll boxes, Basic and Premium. **All fourteen boxes are placeholders.** Footnote "Easier to view on desktop." shows at 1120px and below only (agent's choice; owner has not ruled). Line below: "Don't see what you want? Ask us and we can add it and customize coverage." Tab script is in `site.js`. |
+| Care Kits | Old three text cards, untouched. To be rebuilt (step 2 below). |
+| Step 2, underwriting | Old two-card layout (Reinsurance, Standard), untouched. |
+| Closing band | Old. Carries `id="systems"` as a temporary landing point for hero row 4. |
+
+Hero row targets: 1 `#plans`, 2 `#reinsurance` (the card), 3 `#services` (the Care Kits subhead), 4 `#systems` (the closing band, a stand-in). Re-point them as sections are built.
+
+### Plan for the next session, in page order
+
+Work one section at a time. For each: agree content, agree layout, build, check at 1280 and 600, publish.
+
+1. **Protection Programs (section 1).**
+   - Get the coverage lists from the owner for all seven buttons, Basic and Premium. Do not invent coverage. Ask whether OEM is one list or two.
+   - OEM = coverage for certain OEM damages and failures.
+   - Add white label / private label here or as its own short block (owner: the page does not say it, and a dealer that owns its program's brand has more control). Background file section C is the reasoning; do not publish it as written. Ask the owner where it should sit.
+   - The eyebrows "Step 1" and "Step 2" belong to the old "two choices" framing. Propose replacements that match the hero rows.
+2. **Care Kits (part of hero row 3).**
+   - Layout reference: `wireframes/reference-care-kits-layout.png`, from another of the owner's sites. Three cards: box photo on top, a short heading, a description. **No cart:** leave out price, quantity, "Add to cart" and "Checkout".
+   - Photos (3000×3000 JPG, product box on a plain ground): `C:/Newco/AI/Subscription/Subscription Dealer/Kiosk Production version 9-22-26/kit_assets/` → `fabric.jpg`, `leather.jpg`, `wood.jpg`. Convert to WebP at two widths into `prototype-ui/assets/img/`.
+   - Owner's message: a complete line of care kits for all types of furniture; merchandise them in store or use the drop-ship program.
+   - Ask before publishing: (a) the boxes are branded "5 Star Service"; confirm that is fine on this B2B page; (b) the card text in the reference is consumer copy, so ask whether to reuse it or write dealer-facing lines; (c) the consumer price $49.99 in the reference should not appear; (d) the current page's "$20 per kit" commission and trading-area claims are unverified.
+3. **Dealer Services (rest of hero row 3). New section.**
+   - Dealers outsource parts of their customer service to RAP, managed customer by customer through the dealer portal. "Pick only what you need."
+   - Six modules, with the portal's own one-liners:
+     - Inbound Service Desk: triage and route inbound consumer calls and emails to the right department.
+     - Outbound Service Desk: outbound calls to consumers or vendors for the dealer's tasks and programs.
+     - Technician Coordination: in-home repair, post-delivery follow-up, warehouse pre-delivery touch-up.
+     - OEM Warranty Desk: manage OEM warranty claims start to finish, including inspections.
+     - Parts Order Desk: end-to-end parts ordering, vendor contact and credit follow-up.
+     - Reputation & Escalation: BBB, Google and Trustpilot complaints; root issue and coordinated response.
+   - **Do not publish the price** (owner ruling). The portal page is `https://portal.furniturerx.net/#/services/new` and needs a login; a prospect cannot open it, so send prospects to "Talk to RAP".
+4. **Reinsurance (hero row 2).**
+   - Reinsurance is wealth building by participating in a reinsurance program. A rated underwriting is a separate point about who backs the plans. Keep them apart; "underwriting" is not a useful heading word for dealers.
+   - The current "Choose your underwriting" section merges the two and needs rethinking with the owner. "RAP is the only provider offering this" is unverified.
+5. **Portals, Data & Training (hero row 4). New section, last before the closing band.**
+   - Owner: live portals for fast service, API endpoints for data integrations, extensive online reporting and training. This carries the "tech-forward" goal.
+   - When built, move `id="systems"` from the closing band to this section.
+6. **Closing band.** Still offers "Estimate your income", which was removed from the hero. Ask whether it stays.
+7. **Whole-page check.** Section backgrounds alternate white / tint (the page is all white today); headings left-aligned and one line at desktop; hero rows point at the right sections.
+
+Not yet answered by the owner: the agent's page-purpose statement from 2026-11-28 (the owner moved straight to the hero); how to use the background file (the agent's proposal is at the end of that file).
 
 ## Scope rule from the owner
 
@@ -40,7 +100,7 @@ The whole Netlify site is password-protected and sends a no-index header. An age
 Static HTML, no framework, no build step. Netlify publishes `prototype-ui/`.
 
 - `prototype-ui/index.html`: dealer home. **Redesigned this session; current.**
-- `prototype-ui/programs.html`: programs page. **Not yet redesigned**; only its header, utility bar and footer were synced.
+- `prototype-ui/programs.html`: programs page. **Redesign in progress**: hero and coverage tabs done, the rest is the old body. See "Programs page: state and plan".
 - `prototype-ui/customers.html`: customer service / file a claim. **Not yet redesigned**; same sync only.
 - `prototype-ui/assets/site.css`: the one shared stylesheet.
 - `prototype-ui/assets/site.js`: mobile menu, comparison calculator, contact form.
@@ -126,9 +186,11 @@ Crop the region you changed with PIL and look at it. Check 1280 wide for desktop
 
 **Other pages (not started)**
 
-8. Programs and Customers pages still have the pre-redesign body. Their figures, rating wording, product name and reinsurance description were aligned with Home on 2026-11-28 (Decision 063); the layout is still the old one.
+8. Programs page: in progress, see "Programs page: state and plan". Customers page still has the pre-redesign body; its figures and wording were aligned with Home on 2026-11-28 (Decision 063).
 9. Customers page: the first FAQ still loads open (Home's are all collapsed); the owner was asked and has not answered.
-10. Placeholders remain on Programs (Basic and Premium coverage lists) and Customers (how long a claim takes; how to check claim status).
+10. Placeholders remain on Programs (fourteen coverage boxes) and Customers (how long a claim takes; how to check claim status).
+11. Logo: the footer uses an agent-made white-text copy (an official reversed logo was requested); on phones the logo is 26px tall and its tagline is unreadable. Owner has not ruled on either.
+12. Audit of 2026-11-28 found no broken links. Still open from it: the mobile header drops "Talk to RAP"; the mobile menu is probably not keyboard-operable (untested); the Customers page shows the dealer nav; no favicon, 404 page, social tags or sitemap.
 
 **Before the site can go live**
 
@@ -144,3 +206,4 @@ Crop the region you changed with PIL and look at it. Check 1280 wide for desktop
 - The owner works top-down through a section, dictating one small change per message ("change this … to this …"). Make the change, publish it, confirm in a line or two, and flag anything it breaks (wrapping, misalignment, a conflict with other copy). Do not batch or wait.
 - The owner reviews on the live main URL and sends screenshots. A yellow arrow in a screenshot is the owner's own mouse pointer.
 - Log each material ruling as a numbered entry in `docs/project/DECISIONS.md`.
+- The owner wants a warning before the session's context is compacted. An agent cannot measure its own context. A `PreCompact` hook in the owner's global settings is meant to show a notice when auto-compact starts; the owner reports it did not show on 2026-11-29. Suggest `/context` when a session has run long, and keep this file current so a new session can start cleanly.

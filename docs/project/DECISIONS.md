@@ -831,6 +831,20 @@ Owner rulings after a three-page audit:
 - **Decline rate:** 70% everywhere (Multi-Year take rate 30%).
 - **Lamps:** minor coverage item; added to the Home card lists and the Programs chips. Drop it wherever it would cause a dangling wrap in a heading or subheading.
 
+## Decision 064 - Programs Page Rulings (2026-11-29)
+
+Owner rulings made while refactoring `prototype-ui/programs.html`:
+
+- **Process:** page purpose and content, then layout (wireframe first when asked), then code.
+- **Hero:** standard height like Home, copy left, a four-row page map right. Approved with the note "we may change it so stay flexible".
+- **Headline:** "Protection programs, reinsurance and dealer services." The word "underwriting" is not meaningful to dealers as a heading. Reinsurance (wealth building by participating in a reinsurance program) and A rated underwriting (who backs the plans) are two different things and must not be merged.
+- **Dealer services:** dealers outsource parts of their customer service to RAP, managed customer by customer through the dealer portal. Six modules: Inbound Service Desk, Outbound Service Desk, Technician Coordination, OEM Warranty Desk, Parts Order Desk, Reputation & Escalation. **Do not publish the price.**
+- **Care kits:** "a complete line of care kits for all types of furniture"; dealers merchandise them in store or use the drop-ship program.
+- **Systems section** at the bottom of the page: live portals for fast service, API endpoints for data integrations, extensive online reporting and training.
+- **Coverage display:** clickable product buttons (Furniture, Adjustable beds, Mattress, Rugs, Outdoor, Lamps, OEM), two boxes per button (Basic, Premium), fixed height with scrolling. The owner rejected the agent's no-scroll proposal: B2B buyers compare coverage on a desktop or laptop, not a phone. Footnote "Easier to view on desktop."
+- **White label / private label** must be stated on the page: a dealer that owns its program's brand has more control.
+- **Agent conduct:** do not remove existing content unasked. If a change seems to make something redundant, leave it and ask.
+
 ## Open / Not Yet Decided
 
 The following remain intentionally unresolved:
