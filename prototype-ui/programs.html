@@ -87,11 +87,25 @@
     </div>
 
     <p class="subhead">What&rsquo;s covered</p>
-    <ul class="chips"><li>Furniture</li><li>Adjustable beds</li><li>Mattress</li><li>Rugs</li><li>Outdoor</li><li>Lamps</li></ul>
-    <div class="grid2" style="margin-top:var(--s-5)">
-      <div class="ph" style="min-height:120px">PLACEHOLDER<br>Coverage list &mdash; Basic plan</div>
-      <div class="ph" style="min-height:120px">PLACEHOLDER<br>Coverage list &mdash; Premium plan</div>
+    <div class="cov" id="cov">
+      <div class="cov__tabs" role="tablist" aria-label="Coverage by product">
+        <button class="cov__tab" type="button" role="tab" id="cov-t-furniture" aria-controls="cov-p-furniture" aria-selected="true">Furniture</button>
+        <button class="cov__tab" type="button" role="tab" id="cov-t-beds" aria-controls="cov-p-beds" aria-selected="false" tabindex="-1">Adjustable beds</button>
+        <button class="cov__tab" type="button" role="tab" id="cov-t-mattress" aria-controls="cov-p-mattress" aria-selected="false" tabindex="-1">Mattress</button>
+        <button class="cov__tab" type="button" role="tab" id="cov-t-rugs" aria-controls="cov-p-rugs" aria-selected="false" tabindex="-1">Rugs</button>
+        <button class="cov__tab" type="button" role="tab" id="cov-t-outdoor" aria-controls="cov-p-outdoor" aria-selected="false" tabindex="-1">Outdoor</button>
+        <button class="cov__tab" type="button" role="tab" id="cov-t-lamps" aria-controls="cov-p-lamps" aria-selected="false" tabindex="-1">Lamps</button>
+        <button class="cov__tab" type="button" role="tab" id="cov-t-oem" aria-controls="cov-p-oem" aria-selected="false" tabindex="-1">OEM</button>
+      </div>
+      <div class="cov__panel" role="tabpanel" id="cov-p-furniture" aria-labelledby="cov-t-furniture" tabindex="0"><div class="ph" style="min-height:120px">PLACEHOLDER<br>Coverage list &mdash; Furniture</div></div>
+      <div class="cov__panel" role="tabpanel" id="cov-p-beds" aria-labelledby="cov-t-beds" tabindex="0" hidden><div class="ph" style="min-height:120px">PLACEHOLDER<br>Coverage list &mdash; Adjustable beds</div></div>
+      <div class="cov__panel" role="tabpanel" id="cov-p-mattress" aria-labelledby="cov-t-mattress" tabindex="0" hidden><div class="ph" style="min-height:120px">PLACEHOLDER<br>Coverage list &mdash; Mattress</div></div>
+      <div class="cov__panel" role="tabpanel" id="cov-p-rugs" aria-labelledby="cov-t-rugs" tabindex="0" hidden><div class="ph" style="min-height:120px">PLACEHOLDER<br>Coverage list &mdash; Rugs</div></div>
+      <div class="cov__panel" role="tabpanel" id="cov-p-outdoor" aria-labelledby="cov-t-outdoor" tabindex="0" hidden><div class="ph" style="min-height:120px">PLACEHOLDER<br>Coverage list &mdash; Outdoor</div></div>
+      <div class="cov__panel" role="tabpanel" id="cov-p-lamps" aria-labelledby="cov-t-lamps" tabindex="0" hidden><div class="ph" style="min-height:120px">PLACEHOLDER<br>Coverage list &mdash; Lamps</div></div>
+      <div class="cov__panel" role="tabpanel" id="cov-p-oem" aria-labelledby="cov-t-oem" tabindex="0" hidden><div class="ph" style="min-height:120px">PLACEHOLDER<br>Coverage list &mdash; OEM damages and failures</div></div>
     </div>
+    <p class="body cov__ask">Don&rsquo;t see what you want? <a class="link" href="index.html#contact">Ask us</a> and we can add it and customize coverage.</p>
 
     <p class="subhead" id="services">Also available &middot; Care Kits</p>
     <div class="grid3">

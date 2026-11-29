@@ -1,4 +1,4 @@
-/* Risk Assurance Partners — shared behaviour: mobile menu, calculator, contact form. */
+/* Risk Assurance Partners — shared behaviour: mobile menu, calculator, coverage tabs, contact form. */
 (function () {
   'use strict';
 
@@ -39,6 +39,30 @@
     };
     [plansEl, shareEl].forEach(function (el) { el.addEventListener('input', render); });
     render();
+  }
+
+  /* Coverage tabs: one panel shown at a time; arrow keys move between tabs. */
+  var cov = document.getElementById('cov');
+  if (cov) {
+    var tabs = Array.prototype.slice.call(cov.querySelectorAll('[role="tab"]'));
+    var pick = function (tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) { tab.focus(); }
+    };
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { pick(t, false); });
+      t.addEventListener('keydown', function (e) {
+        var n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : null;
+        if (n === null) { return; }
+        e.preventDefault();
+        pick(tabs[(n + tabs.length) % tabs.length], true);
+      });
+    });
   }
 
   /* Contact form -> Netlify Forms. */

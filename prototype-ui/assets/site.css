@@ -289,6 +289,13 @@ img{max-width:100%;display:block}
 .ticks li::before{content:"\2713";position:absolute;left:0;color:var(--rap-ember-700);font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:var(--s-2)}
 .chips li{border:1px solid var(--rap-slate-200);border-radius:var(--radius-sm);padding:6px 12px;font-size:14px;font-weight:500}
+/* Coverage tabs (Programs: What's covered) */
+.cov__tabs{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.cov__tab{min-height:44px;border:1px solid var(--rap-slate-300);border-radius:var(--radius-sm);background:var(--rap-paper);color:var(--rap-ink);padding:0 var(--s-4);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.cov__tab:hover{border-color:var(--rap-ink)}
+.cov__tab[aria-selected="true"]{background:var(--rap-ink);border-color:var(--rap-ink);color:#fff}
+.cov__panel{margin-top:var(--s-4)}
+.cov__ask{margin-top:var(--s-5)}
 
 /* ---------- contact ---------- */
 .contact{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--s-8);align-items:start}
