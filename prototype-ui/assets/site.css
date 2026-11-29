@@ -169,6 +169,7 @@ img{max-width:100%;display:block}
 /* ---------- program cards ---------- */
 .pcard{border:1px solid var(--rap-slate-200);border-radius:var(--radius-md);background:var(--rap-paper);overflow:hidden;display:flex;flex-direction:column}
 .pcard > img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.pcard--kit > img{aspect-ratio:4/3;border-bottom:1px solid var(--rap-slate-200)}
 .pcard__in{padding:var(--s-6);display:flex;flex-direction:column;gap:var(--s-3);flex:1}
 .pcard__tag{font-family:var(--serif);font-weight:500;font-size:19px;line-height:1.35;color:var(--rap-ember-700)}
 .badge{display:inline-block;vertical-align:middle;margin-left:8px;font-family:var(--sans);font-weight:700;font-size:12px;letter-spacing:.08em;
