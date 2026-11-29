@@ -24,7 +24,7 @@ Balance: enough detail to interest a B2B reader, not so much that they click awa
 | Hero | Done. Standard height, copy left, navy four-row page map right (`.pmap` in `site.css`). Headline "Protection programs, reinsurance and dealer services." Owner: "approve, but we may change it so stay flexible." Wireframe: `wireframes/programs-hero-wireframe.html`. |
 | Section 1 heading | "Choose your plans & coverage." (owner wording). Eyebrow still says "Step 1". |
 | Comparison table | Aligned with Decision 063. Layout unchanged. |
-| What's covered | Seven clickable buttons (Furniture, Adjustable beds, Mattress, Rugs, Outdoor, Lamps, OEM). Each shows two 280px scroll boxes, Basic and Premium. **All fourteen boxes are placeholders.** Footnote "Easier to view on desktop." shows at 1120px and below only (agent's choice; owner has not ruled). Line below: "Don't see what you want? Ask us and we can add it and customize coverage." Tab script is in `site.js`. |
+| What's covered | Seven clickable buttons (Furniture, Adjustable beds, Mattress, Rugs, Outdoor, Lamps, OEM). Each shows two 280px scroll boxes, Basic and Premium, except OEM, which is one Premium box. **All thirteen boxes are placeholders.** Footnote "Easier to view on desktop." shows at 1120px and below only (agent's choice; owner has not ruled). Line below: "Don't see what you want? Ask us and we can add it and customize coverage." Tab script is in `site.js`. |
 | Care Kits | Old three text cards, untouched. To be rebuilt (step 2 below). |
 | Step 2, underwriting | Old two-card layout (Reinsurance, Standard), untouched. |
 | Closing band | Old. Carries `id="systems"` as a temporary landing point for hero row 4. |
@@ -36,15 +36,16 @@ Hero row targets: 1 `#plans`, 2 `#reinsurance` (the card), 3 `#services` (the Ca
 Work one section at a time. For each: agree content, agree layout, build, check at 1280 and 600, publish.
 
 1. **Protection Programs (section 1).**
-   - Get the coverage lists from the owner for all seven buttons, Basic and Premium. Do not invent coverage. Ask whether OEM is one list or two.
+   - Get the coverage lists from the owner for all seven buttons, Basic and Premium. Do not invent coverage. **OEM is Premium only** (owner, 2026-11-29); its panel is already a single full-width box.
    - OEM = coverage for certain OEM damages and failures.
-   - White label / private label: the owner added a first mention on 2026-11-29, in the section 1 lead. Revised the same day to a text link under the lead, "Ask about private label programs.", to the contact form; the button was removed and "white label" dropped from the wording. The "own your brand, more control" point is still not on the page; ask the owner whether it gets its own short block. Background file section C is the reasoning; do not publish it as written.
+   - White label / private label: **done, do not reopen** (owner, 2026-11-29). It is the text link under the section 1 lead, "Ask about private label programs.", to the contact form.
    - The eyebrows "Step 1" and "Step 2" belong to the old "two choices" framing. Propose replacements that match the hero rows.
 2. **Care Kits (part of hero row 3).**
    - Layout reference: `wireframes/reference-care-kits-layout.png`, from another of the owner's sites. Three cards: box photo on top, a short heading, a description. **No cart:** leave out price, quantity, "Add to cart" and "Checkout".
    - Photos (3000×3000 JPG, product box on a plain ground): `C:/Newco/AI/Subscription/Subscription Dealer/Kiosk Production version 9-22-26/kit_assets/` → `fabric.jpg`, `leather.jpg`, `wood.jpg`. Convert to WebP at two widths into `prototype-ui/assets/img/`.
    - Owner's message: a complete line of care kits for all types of furniture; merchandise them in store or use the drop-ship program.
-   - Ask before publishing: (a) the boxes are branded "5 Star Service"; confirm that is fine on this B2B page; (b) the card text in the reference is consumer copy, so ask whether to reuse it or write dealer-facing lines; (c) the consumer price $49.99 in the reference should not appear; (d) the current page's "$20 per kit" commission and trading-area claims are unverified.
+   - Owner answers (2026-11-29): keep the "5 Star Service" branding on the boxes; reuse the card text from the reference, shortening it only if the layout needs it. The card headings and descriptions can be read off the reference image.
+   - Still to ask: the current page's "$20 per kit" commission and trading-area claims are unverified. No cart means the $49.99 price does not appear.
 3. **Dealer Services (rest of hero row 3). New section.**
    - Dealers outsource parts of their customer service to RAP, managed customer by customer through the dealer portal. "Pick only what you need."
    - Six modules, with the portal's own one-liners:
@@ -61,8 +62,9 @@ Work one section at a time. For each: agree content, agree layout, build, check 
 5. **Portals, Data & Training (hero row 4). New section, last before the closing band.**
    - Owner: live portals for fast service, API endpoints for data integrations, extensive online reporting and training. This carries the "tech-forward" goal.
    - When built, move `id="systems"` from the closing band to this section.
-6. **Closing band.** Still offers "Estimate your income", which was removed from the hero. Ask whether it stays.
-7. **Whole-page check.** Section backgrounds alternate white / tint (the page is all white today); headings left-aligned and one line at desktop; hero rows point at the right sections.
+6. **Pop-up contact form (owner asked for this, 2026-11-29).** Today every "Talk to RAP" button and the private-label link jump to the contact form at the bottom of Home (`index.html#contact`). The owner wants a link to open the standard form as a pop-up instead. This touches all three pages and `site.js`; the form is a Netlify form named `contact`, so a second copy needs the same name and fields. Agree scope with the owner first: which links open the pop-up (at least "Ask about private label programs."), and whether the Home section stays.
+7. **Closing band.** Still offers "Estimate your income", which was removed from the hero. Ask whether it stays.
+8. **Whole-page check.** Section backgrounds alternate white / tint (the page is all white today); headings left-aligned and one line at desktop; hero rows point at the right sections.
 
 Not yet answered by the owner: the agent's page-purpose statement from 2026-11-28 (the owner moved straight to the hero); how to use the background file (the agent's proposal is at the end of that file).
 
@@ -188,7 +190,7 @@ Crop the region you changed with PIL and look at it. Check 1280 wide for desktop
 
 8. Programs page: in progress, see "Programs page: state and plan". Customers page still has the pre-redesign body; its figures and wording were aligned with Home on 2026-11-28 (Decision 063).
 9. Customers page: the first FAQ still loads open (Home's are all collapsed); the owner was asked and has not answered.
-10. Placeholders remain on Programs (fourteen coverage boxes) and Customers (how long a claim takes; how to check claim status).
+10. Placeholders remain on Programs (thirteen coverage boxes) and Customers (how long a claim takes; how to check claim status).
 11. Logo: the footer uses an agent-made white-text copy (an official reversed logo was requested); on phones the logo is 26px tall and its tagline is unreadable. Owner has not ruled on either.
 12. Audit of 2026-11-28 found no broken links. Still open from it: the mobile header drops "Talk to RAP"; the mobile menu is probably not keyboard-operable (untested); the Customers page shows the dealer nav; no favicon, 404 page, social tags or sitemap.
 
