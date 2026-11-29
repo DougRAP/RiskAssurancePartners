@@ -95,6 +95,13 @@ img{max-width:100%;display:block}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-5)}
 .card{border:1px solid var(--rap-slate-200);border-radius:var(--radius-md);background:var(--rap-paper);padding:var(--s-6);display:flex;flex-direction:column;gap:var(--s-4)}
 .card--top{border-top:3px solid var(--rap-ember-700)}
+.card--svc{border-left:3px solid var(--rap-brass)}
+.card--svc svg{width:28px;height:28px;stroke:var(--rap-brass);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.steps{margin-top:var(--s-5);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:var(--s-5);padding:var(--s-6);border-radius:var(--radius-md);background:var(--rap-ink);color:#fff}
+.steps__h{font-family:var(--serif);font-weight:500;font-size:var(--fs-h3);line-height:1.25}
+.steps__list{display:grid;grid-template-columns:repeat(4,auto);gap:var(--s-4);list-style:none;margin:0;padding:0}
+.steps__list li{display:flex;align-items:baseline;gap:var(--s-2);padding-top:var(--s-3);border-top:3px solid var(--rap-brass);font-size:15px;font-weight:600;line-height:1.3}
+.steps__list span{font-family:var(--serif);font-weight:500;font-size:22px;line-height:1;color:var(--rap-brass)}
 .card__k{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--rap-slate-500)}
 .card__tag{font-size:15px;line-height:1.5;color:var(--rap-slate-700)}
 .price{display:flex;align-items:baseline;gap:var(--s-2);flex-wrap:wrap}
@@ -352,6 +359,8 @@ img{max-width:100%;display:block}
   .sidecard{position:static}
   .trust li{font-size:15px}
   .grid3{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:var(--s-5)}
+  .steps .btn{justify-self:start}
   .logos{grid-template-columns:repeat(3,1fr)}
   .foot__cols{grid-template-columns:1fr 1fr}
   .sec{padding:var(--s-8) 0}
@@ -369,6 +378,8 @@ img{max-width:100%;display:block}
   .pmap__n{font-size:26px}
   :root{--margin:20px}
   .grid2,.form{grid-template-columns:1fr}
+  .steps{padding:var(--s-5)}
+  .steps__list{grid-template-columns:1fr 1fr}
   .util__in{min-height:44px}
   .util .util__tel{display:none}
   .stage{aspect-ratio:auto;overflow:visible;background:none;border-radius:0}
