@@ -2,6 +2,20 @@
 (function () {
   'use strict';
 
+  /* Refresh returns to the top of the home page (owner ruling, 2026-11-29). */
+  try {
+    var navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    var reloaded = navEntry ? navEntry.type === 'reload' : (performance.navigation && performance.navigation.type === 1);
+    if (reloaded) {
+      var path = location.pathname;
+      var onHome = /(^|\/)(index\.html)?$/.test(path);
+      if (!onHome) { location.replace('index.html'); return; }
+      if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
+      if (location.hash) { history.replaceState(null, '', path + location.search); }
+      window.scrollTo(0, 0);
+    }
+  } catch (e) { /* leave the page as it is */ }
+
   /* Mobile menu: close on Esc and after a link is chosen. */
   var toggle = document.getElementById('navtoggle');
   if (toggle) {
