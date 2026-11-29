@@ -145,8 +145,8 @@ img{max-width:100%;display:block}
 .stage__pts li::before{content:"";position:absolute;left:0;top:.42em;width:8px;height:8px;border-radius:50%;background:var(--rap-brass)}
 
 /* Programs hero: page map (four jump rows) */
-.pmap{display:grid;grid-auto-rows:1fr;aspect-ratio:10/9;border-radius:var(--radius-md);overflow:hidden;background:var(--rap-ink);color:#fff}
-.pmap__row{display:grid;grid-template-columns:44px 1fr 24px;align-items:center;gap:var(--s-3);padding:var(--s-4) var(--s-6);color:#fff;text-decoration:none;border-top:1px solid var(--rap-ink-700)}
+.pmap{display:grid;grid-auto-rows:1fr;border-radius:var(--radius-md);overflow:hidden;background:var(--rap-ink);color:#fff}
+.pmap__row{display:grid;grid-template-columns:44px 1fr 24px;align-items:center;gap:var(--s-3);padding:var(--s-5) var(--s-6);color:#fff;text-decoration:none;border-top:1px solid var(--rap-ink-700)}
 .pmap__row:first-child{border-top:0}
 .pmap__row:hover,.pmap__row:focus-visible{background:var(--rap-ink-800)}
 .pmap__n{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1;color:var(--rap-brass)}
