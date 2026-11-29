@@ -87,6 +87,8 @@ img{max-width:100%;display:block}
 .sec{padding:var(--s-9) 0;border-top:1px solid var(--rap-slate-200)}
 .sec__head{max-width:62ch;margin-bottom:var(--s-7)}
 .sec__head .lead{margin-top:var(--s-4)}
+.sec__head .lead + .lead{margin-top:0}
+.sec__head--wide .lead{max-width:none}
 
 /* ---------- product cards ---------- */
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-5)}
