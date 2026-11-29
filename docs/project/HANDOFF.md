@@ -6,6 +6,26 @@
 
 **Background file:** `PROGRAM_SELECTION_BACKGROUND.md` is the owner's background on how dealers wrongly choose programs. It is context only and must not be published as site copy. It is local only by owner ruling (git-ignored, never commit or push it); if it is missing on this machine, ask the owner.
 
+## Update, end of second 2026-11-29 session (read this first; it supersedes the Programs table and plan below where they differ)
+
+Full list of rulings: `DECISIONS.md` entry 065.
+
+**Programs page as built, top to bottom:** hero ("What can RAP do for your stores?", navy box with four check-mark rows) → slim trust banner → Protection Programs (white) → Reinsurance Options (tint) → Care Kits (white) → Dealer Services (tint) → Portals, Data & Training (white) → closing band. No eyebrows. Tighter spacing via `main--tight` (Programs only). Anchors: `#plans`, `#reinsurance`, `#services` (Care Kits), `#dealer-services`, `#systems`.
+
+**Site-wide changes this session:** header menu is Home, Programs, Customers, Dealer Login on all three pages; footers match; underwriting sentence unified and carrier names removed; refresh returns to the top of Home; two Home section headings changed and their eyebrows removed.
+
+**Still open on Programs**
+1. Thirteen coverage boxes are still placeholders. Need the owner's coverage lists (Basic and Premium for six products; OEM Premium only).
+2. Reinsurance Options: the owner said "section 2 is fine". The cards still carry "Underwriting option" labels and a "Standard" card; "RAP is the only provider offering this" (table) is still unverified.
+3. Closing band still offers "Estimate your income". Owner not yet asked.
+4. Pop-up contact form (plan item 6 below) not built. For now every "Ask us" / "Talk to RAP" link goes to the form on Home, which the owner confirmed is fine.
+5. Hero row 4 heading says "Training" but its one-line description does not mention it.
+6. "Dropship" (card heading) versus "drop-ship" (body text): owner asked, no answer.
+7. Phone header on Home and Programs now shows only the logo and menu icon; owner asked whether to show "Talk to RAP" there, no answer.
+8. Widths between about 900 and 1200 and the 600 view of the newest sections were not screenshot-checked. The refresh behaviour was not tested in a real browser.
+
+**Working pattern that held all session:** the owner dictates one small change per message; apply verbatim, fix only obvious typos and name them, publish, flag side effects in a line or two. When the owner asks for "thoughts", recommend with reasons and wait.
+
 ## Programs page: state and plan
 
 **Agreed process:** page purpose and content, then layout (the owner may ask for a greyscale wireframe in `wireframes/` first), then code. On a design question, recommend with reasons and wait for the owner's call. The owner overruled the agent twice this session (headline wording, scrolling coverage boxes); give a straight recommendation, then build what is ruled.

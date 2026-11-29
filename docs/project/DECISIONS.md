@@ -845,6 +845,25 @@ Owner rulings made while refactoring `prototype-ui/programs.html`:
 - **White label / private label** must be stated on the page: a dealer that owns its program's brand has more control.
 - **Agent conduct:** do not remove existing content unasked. If a change seems to make something redundant, leave it and ask.
 
+## Decision 065 - Programs Page Rebuild and Site Navigation (2026-11-29, second session)
+
+Owner rulings, all published as made:
+
+- **Programs hero:** no eyebrow. Headline "What can RAP do for your stores?" (replaces the 064 headline). Copy block grouped and vertically centred. Pointer line "Review the four program essentials." The navy box rows use brass check marks, not numbers (the sections are not steps), each with a one-line description. Row 2 is "Reinsurance Options".
+- **Slim trust banner** under the Programs hero, same five items as Home.
+- **No eyebrows on Programs sections.** Sections are defined by their headings. "Step 1 / Step 2" removed.
+- **Section order:** Protection Programs, Reinsurance Options, Care Kits, Dealer Services, Portals Data & Training, closing band. Care Kits and Dealer Services are separate sections; hero row 3 ("Care Kits & Dealer Services") lands on Care Kits, whose subheading links down to Dealer Services.
+- **Section subheadings:** one full-width paragraph that wraps naturally. No forced line breaks.
+- **Underwriting wording, site-wide:** "Every protection plan is backed by A.M. Best A rated underwriting." Carrier names (Zurich, Sentruity) and "A rated and higher" are removed from all three pages. This supersedes the 063 wording.
+- **Care Kits:** three photo cards (Wood, Fabric, Leather; 5 Star Service boxes) above three text cards (How they ship, Dropship commissions, Custom kits available). The "$20 per kit" and trading-area claims are removed. No price, no cart.
+- **Dealer Services:** six module cards with a brass left edge and an inline brass icon, taken from the dealer portal's look. Navy strip "How to get service": Select a Service, Provide Details, Provide Email, Review & Submit. Intro mentions "one low fee per request"; the amount ($8) is never published.
+- **Portals, Data & Training:** owner copy in four cards (Dealer & Customer Portals, API Integrations, Online Reporting, Sales Team Training), same card treatment as Dealer Services.
+- **Ampersands:** headings and short labels use "&"; full sentences use "and".
+- **Spacing:** Programs page only uses tighter section spacing (`main--tight`). Home is fine as it is.
+- **Header menu, all pages:** Home, Programs, Customers, Dealer Login. "Reinsurance" and "How It Works" removed. The "Customer Service" button is removed on Home and Programs (one button, "Talk to RAP"); Customers keeps "Call Us" and "File a Claim". Footer links match.
+- **Home headings:** Programs section is "Offering Multi-Year Plans & Monthly Subscriptions", Reinsurance section is "Build Family Wealth With Reinsurance"; both eyebrows removed. Hero lead ends "generate more cash without added inventory or overhead."
+- **Refresh:** a browser refresh returns the visitor to the top of the Home page, from any page (`site.js`). Owner accepts that a reader loses their place.
+
 ## Open / Not Yet Decided
 
 The following remain intentionally unresolved:
