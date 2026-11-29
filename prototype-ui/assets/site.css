@@ -143,6 +143,15 @@ img{max-width:100%;display:block}
 .stage__pts li{position:relative;padding-left:18px}
 .stage__pts li::before{content:"";position:absolute;left:0;top:.42em;width:8px;height:8px;border-radius:50%;background:var(--rap-brass)}
 
+/* Programs hero: page map (four jump rows) */
+.pmap{display:grid;grid-auto-rows:1fr;aspect-ratio:10/9;border-radius:var(--radius-md);overflow:hidden;background:var(--rap-ink);color:#fff}
+.pmap__row{display:grid;grid-template-columns:44px 1fr 24px;align-items:center;gap:var(--s-3);padding:var(--s-4) var(--s-6);color:#fff;text-decoration:none;border-top:1px solid var(--rap-ink-700)}
+.pmap__row:first-child{border-top:0}
+.pmap__row:hover,.pmap__row:focus-visible{background:var(--rap-ink-800)}
+.pmap__n{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1;color:var(--rap-brass)}
+.pmap__t{font-size:14px;line-height:1.45;color:var(--rap-slate-300)}
+.pmap__t strong{display:block;font-family:var(--serif);font-weight:500;font-size:var(--fs-h3);line-height:1.25;color:#fff;margin-bottom:2px}
+.pmap__go{font-size:20px;color:var(--rap-brass);text-align:right}
 /* ---------- trust band ---------- */
 .trust{background:var(--rap-ink);color:#fff}
 .trust ul{display:grid;grid-template-columns:repeat(5,1fr)}
@@ -314,6 +323,7 @@ img{max-width:100%;display:block}
 /* Narrow laptops: the header's second button would push the first off the edge. */
 @media (min-width:1121px) and (max-width:1200px){.hdr__acts .btn--ghost{display:none}}
 @media (max-width:1120px){
+  .pmap{aspect-ratio:auto}
   :root{--margin:28px}
   .contact{grid-template-columns:1fr}
   .hero,.split,.cmp,.faq2,.proofgrid{grid-template-columns:1fr}
@@ -334,6 +344,8 @@ img{max-width:100%;display:block}
   .hdr__in{gap:var(--s-3)}
 }
 @media (max-width:680px){
+  .pmap__row{grid-template-columns:32px 1fr 20px;padding:var(--s-4)}
+  .pmap__n{font-size:26px}
   :root{--margin:20px}
   .grid2,.form{grid-template-columns:1fr}
   .util__in{min-height:44px}

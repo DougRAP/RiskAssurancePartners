@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Programs hero wireframe v1</title>
+<style>
+  :root{--k:#1b2230;--d:#4a5464;--m:#8a93a1;--l:#c9cfd8;--xl:#e6e9ee;--bg:#f5f6f8;--w:#fff;--acc:#a3450f}
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.45 Inter,Arial,sans-serif;color:var(--k);background:var(--w)}
+  h1,h2,h3,p,ul,ol{margin:0;padding:0;list-style:none}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 48px}
+  .lab{font:600 10px/1 ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--m)}
+  .btn{display:inline-grid;place-items:center;height:46px;padding:0 24px;border-radius:2px;font-weight:600;font-size:14px;border:1px solid var(--k)}
+  .btn.p{background:var(--k);color:#fff}
+  .tag{background:var(--acc);color:#fff;font:700 11px/1 Arial;padding:6px 10px;display:inline-block;margin:28px 0 10px}
+
+  .util{background:var(--k);color:#fff;font-size:12px}
+  .util .wrap{display:flex;justify-content:space-between;align-items:center;height:36px}
+  .hdr{border-bottom:1px solid var(--xl)}
+  .hdr .wrap{display:flex;align-items:center;gap:28px;height:72px}
+  .logo{display:flex;align-items:center;gap:10px;font:600 18px Georgia,serif}
+  .logo i{width:32px;height:32px;background:var(--k);border-radius:2px}
+  .nav{display:flex;gap:26px;margin-left:auto;color:var(--d);font-weight:500}
+  .hdr .btn{height:40px;padding:0 16px;font-size:13px}
+
+  .hero{padding:40px 0}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:stretch}
+  .copy{display:flex;flex-direction:column;justify-content:space-between;min-height:460px}
+  .copy h1{font:600 50px/1.1 Georgia,serif;letter-spacing:-.02em}
+  .copy p{font-size:19px;line-height:1.55;color:var(--d);max-width:34em}
+
+  .map{background:var(--k);color:#fff;border-radius:4px;display:grid;grid-template-rows:repeat(4,1fr)}
+  .map li{display:grid;grid-template-columns:44px 1fr 24px;align-items:center;gap:8px;padding:0 28px;border-top:1px solid rgba(255,255,255,.16)}
+  .map li:first-child{border-top:0}
+  .map .num{font:600 30px/1 Georgia,serif;color:#b9bfc9}
+  .map h2{font:600 22px/1.2 Georgia,serif}
+  .map p{font-size:14px;line-height:1.4;color:#c9cfd8;margin-top:4px}
+  .map .go{font-size:20px;color:#b9bfc9;text-align:right}
+
+  .next{background:var(--bg);border-top:1px solid var(--xl);padding:22px 0;color:var(--m)}
+
+  /* phone */
+  .phone{width:390px;border:1px solid var(--l);border-radius:8px;margin:0 0 60px 48px;overflow:hidden}
+  .phone .hero{padding:28px 20px}
+  .phone .copy{min-height:0;gap:18px}
+  .phone .copy h1{font-size:34px}
+  .phone .copy p{font-size:16px}
+  .phone .map{margin-top:28px}
+  .phone .map li{padding:16px 18px;grid-template-columns:34px 1fr 20px}
+  .phone .map .num{font-size:24px}
+  .phone .map h2{font-size:18px}
+  .phone .map p{font-size:13px}
+</style>
+</head>
+<body>
+
+<div class="util"><div class="wrap"><span>Need to file a claim? File a claim</span><span>1.800.732.5856</span></div></div>
+<div class="hdr"><div class="wrap">
+  <div class="logo"><i></i>RAP logo</div>
+  <div class="nav"><span>Programs</span><span>Reinsurance</span><span>How It Works</span><span>For Customers</span><span>Dealer Login</span></div>
+  <span class="btn">Customer Service</span><span class="btn p">Talk to RAP</span>
+</div></div>
+
+<section class="hero"><div class="wrap">
+  <div class="copy">
+    <span class="lab">Programs &amp; Coverage</span>
+    <h1>Protection programs, reinsurance and dealer services.</h1>
+    <p>The plans you sell, a reinsurance program that builds wealth, the care kits and service desks that support your stores, and the systems that connect it all.</p>
+    <div><span class="btn p">Talk to RAP &rarr;</span></div>
+  </div>
+  <ol class="map">
+    <li><span class="num">1</span><div><h2>Protection Programs</h2><p>Multi-Year and Monthly Subscription, backed by A.M. Best A rated and higher underwriting.</p></div><span class="go">&darr;</span></li>
+    <li><span class="num">2</span><div><h2>Reinsurance</h2><p>Build family wealth by participating in a reinsurance program.</p></div><span class="go">&darr;</span></li>
+    <li><span class="num">3</span><div><h2>Care Kits &amp; Dealer Services</h2><p>A complete line of care kits, and service desks you can hand to RAP.</p></div><span class="go">&darr;</span></li>
+    <li><span class="num">4</span><div><h2>Portals, Data &amp; Training</h2><p>Live portals, API integrations, online reporting and training.</p></div><span class="go">&darr;</span></li>
+  </ol>
+</div></section>
+<div class="next"><div class="wrap lab">Next section: 1 &middot; Protection Programs</div></div>
+
+<div class="wrap"><span class="tag">PHONE (390 wide): copy first, then the four rows as tap targets</span></div>
+<div class="phone">
+  <section class="hero">
+    <div class="copy">
+      <span class="lab">Programs &amp; Coverage</span>
+      <h1>Protection programs, reinsurance and dealer services.</h1>
+      <p>The plans you sell, a reinsurance program that builds wealth, the care kits and service desks that support your stores, and the systems that connect it all.</p>
+      <div><span class="btn p">Talk to RAP &rarr;</span></div>
+    </div>
+    <ol class="map">
+      <li><span class="num">1</span><div><h2>Protection Programs</h2><p>Multi-Year and Monthly Subscription, backed by A.M. Best A rated and higher underwriting.</p></div><span class="go">&darr;</span></li>
+      <li><span class="num">2</span><div><h2>Reinsurance</h2><p>Build family wealth by participating in a reinsurance program.</p></div><span class="go">&darr;</span></li>
+      <li><span class="num">3</span><div><h2>Care Kits &amp; Dealer Services</h2><p>A complete line of care kits, and service desks you can hand to RAP.</p></div><span class="go">&darr;</span></li>
+      <li><span class="num">4</span><div><h2>Portals, Data &amp; Training</h2><p>Live portals, API integrations, online reporting and training.</p></div><span class="go">&darr;</span></li>
+    </ol>
+  </section>
+</div>
+
+</body>
+</html>
