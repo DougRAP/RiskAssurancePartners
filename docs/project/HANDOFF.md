@@ -38,7 +38,7 @@ Work one section at a time. For each: agree content, agree layout, build, check 
 1. **Protection Programs (section 1).**
    - Get the coverage lists from the owner for all seven buttons, Basic and Premium. Do not invent coverage. Ask whether OEM is one list or two.
    - OEM = coverage for certain OEM damages and failures.
-   - Add white label / private label here or as its own short block (owner: the page does not say it, and a dealer that owns its program's brand has more control). Background file section C is the reasoning; do not publish it as written. Ask the owner where it should sit.
+   - White label / private label: the owner added a first mention on 2026-11-29, in the section 1 lead ("Ask us about white label and private label programs.") with an "Ask RAP" button to the contact form. The "own your brand, more control" point is still not on the page; ask the owner whether it gets its own short block. Background file section C is the reasoning; do not publish it as written.
    - The eyebrows "Step 1" and "Step 2" belong to the old "two choices" framing. Propose replacements that match the hero rows.
 2. **Care Kits (part of hero row 3).**
    - Layout reference: `wireframes/reference-care-kits-layout.png`, from another of the owner's sites. Three cards: box photo on top, a short heading, a description. **No cart:** leave out price, quantity, "Add to cart" and "Checkout".
