@@ -406,4 +406,11 @@ img{max-width:100%;display:block}
   .hdr__acts .btn{padding:10px 12px;font-size:13px}
   .foot__cols{grid-template-columns:1fr}
 }
+/* ---------- tighter section spacing (Programs page) ---------- */
+.main--tight .sec{padding:var(--s-8) 0}
+.main--tight .sec--hero,.main--tight .sec--band{padding:var(--s-7) 0}
+.main--tight .sec__head{margin-bottom:var(--s-6)}
+@media (max-width:1120px){
+  .main--tight .sec,.main--tight .sec--hero,.main--tight .sec--band{padding:var(--s-7) 0}
+}
 @media print{.hdr,.foot,.util{display:none}}
