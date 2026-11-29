@@ -150,6 +150,7 @@ img{max-width:100%;display:block}
 .pmap__row:first-child{border-top:0}
 .pmap__row:hover,.pmap__row:focus-visible{background:var(--rap-ink-800)}
 .pmap__n{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1;color:var(--rap-brass)}
+.pmap__n svg{display:block;width:24px;height:24px;stroke:var(--rap-brass);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pmap__t{font-size:14px;line-height:1.45;color:var(--rap-slate-300)}
 .pmap__t strong{display:block;font-family:var(--serif);font-weight:500;font-size:var(--fs-h3);line-height:1.25;color:#fff;margin-bottom:2px}
 .pmap__go{font-size:20px;color:var(--rap-brass);text-align:right}
