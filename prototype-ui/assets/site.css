@@ -413,4 +413,10 @@ img{max-width:100%;display:block}
 @media (max-width:1120px){
   .main--tight .sec,.main--tight .sec--hero,.main--tight .sec--band{padding:var(--s-7) 0}
 }
+/* ---------- Home: same section padding as Programs, heading gap unchanged ---------- */
+.main--snug .sec{padding:var(--s-8) 0}
+.main--snug .sec--hero{padding:var(--s-7) 0}
+@media (max-width:1120px){
+  .main--snug .sec,.main--snug .sec--hero{padding:var(--s-7) 0}
+}
 @media print{.hdr,.foot,.util{display:none}}
