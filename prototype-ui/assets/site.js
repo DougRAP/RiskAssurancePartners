@@ -77,6 +77,28 @@
         pick(tabs[(n + tabs.length) % tabs.length], true);
       });
     });
+
+    /* Coverage boxes: click to focus (arrow keys then scroll the list), or hold the mouse button and drag. */
+    Array.prototype.forEach.call(cov.querySelectorAll('.cov__box'), function (box) {
+      var drag = false, y0 = 0, s0 = 0;
+      box.tabIndex = 0;
+      box.addEventListener('pointerenter', function () {
+        box.style.cursor = box.scrollHeight > box.clientHeight ? 'grab' : '';
+      });
+      box.addEventListener('pointerdown', function (e) {
+        if (e.pointerType !== 'mouse' || e.button !== 0) { return; }
+        var r = box.getBoundingClientRect();
+        if (e.clientX - r.left > box.clientLeft + box.clientWidth) { return; } /* on the scroll bar */
+        drag = true; y0 = e.clientY; s0 = box.scrollTop;
+        box.setPointerCapture(e.pointerId);
+      });
+      box.addEventListener('pointermove', function (e) {
+        if (drag) { box.scrollTop = s0 - (e.clientY - y0); }
+      });
+      var stop = function () { drag = false; };
+      box.addEventListener('pointerup', stop);
+      box.addEventListener('pointercancel', stop);
+    });
   }
 
   /* Contact form -> Netlify Forms. */
