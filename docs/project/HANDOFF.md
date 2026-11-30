@@ -1,12 +1,45 @@
 # Session Handoff (v6)
 
 **Written:** 2026-11-29, end of the audit and Programs-hero session (2026-11-28 to 11-29).
-**Next session's focus (owner, 2026-11-29): complete the Programs page.** Follow "Programs page: state and plan" below.
-**Read first:** this file, then `docs/project/DECISIONS.md` entries 058–064, then `docs/project/PROGRAM_SELECTION_BACKGROUND.md`. Older docs (MASTER_SPEC, LOCKED_WIREFRAME, IMPLEMENTATION_PLAN, AGENT_RULES phase gates) describe the August prototype and are superseded; where they conflict, the owner and the newer decisions win.
+**Next session's focus (owner, 2026-11-30): (1) clean up minor issues on the Home page, then (2) work on the Customers page.** See "Next session" directly below. The Programs page is parked, not finished; its open items are listed further down.
+**Read first:** this file, then `docs/project/DECISIONS.md` entries 058–065, then `docs/project/PROGRAM_SELECTION_BACKGROUND.md`. Older docs (MASTER_SPEC, LOCKED_WIREFRAME, IMPLEMENTATION_PLAN, AGENT_RULES phase gates) describe the August prototype and are superseded; where they conflict, the owner and the newer decisions win.
 
 **Background file:** `PROGRAM_SELECTION_BACKGROUND.md` is the owner's background on how dealers wrongly choose programs. It is context only and must not be published as site copy. It is local only by owner ruling (git-ignored, never commit or push it); if it is missing on this machine, ask the owner.
 
-## Update, end of second 2026-11-29 session (read this first; it supersedes the Programs table and plan below where they differ)
+## Next session (written 2026-11-30): Home cleanup, then the Customers page
+
+**State at handoff:** everything is committed and published. Last commit `8f3ea4e` on `ground-up`, also pushed to `main`. The only untracked files are owner-supplied images that nobody has been asked to use yet (four PNGs and `wine-to-gold-hero.webp` in `prototype-ui/assets/`, plus `wireframes/hero.jpg`); leave them alone until the owner says what they are for.
+
+**How the owner works (this held for the whole Programs session, expect the same):**
+- The owner has not said which Home issues they mean. Do not guess and do not start editing. Report ready and wait; they dictate one small change per message, starting at the top of the page and working down.
+- Apply dictated copy word for word. Fix only obvious typos and say which ones. Publish straight away (commit, push `ground-up`, push `ground-up:main`, `git branch -f main HEAD`) and confirm in a line or two.
+- Flag side effects (a line that now wraps, a heading that no longer matches a link elsewhere). When asked for "thoughts", recommend with reasons and wait for the call.
+- Ask questions in plain words with the exact sentences in front of the owner. Twice last session a question was too abstract and had to be re-asked. Avoid design jargon: "eyebrow" (the small label above a heading) needed explaining.
+- Do not remove or rewrite content the owner did not name.
+
+**1. Home page (`prototype-ui/index.html`)**
+
+Sections in order: hero → trust banner → Programs (`#programs`) → Reinsurance (`#reinsurance`) → Five Challenges (`#challenges`) → income calculator → service and training → How it works (`#how`) → dealer questions (`#questions`) → contact form (`#contact`).
+
+Things the previous agent noticed and did not change, to raise only if the owner's cleanup reaches them:
+- The Programs and Reinsurance sections had their small labels removed and headings rewritten last session ("Offering Multi-Year Plans & Monthly Subscriptions", "Build Family Wealth With Reinsurance"). Every other Home section still has its small label, and the other headings use sentence case with a full stop, so the page now mixes two heading styles.
+- On Programs the owner removed every small label and tightened the space between sections (`main--tight`). When asked, the owner said Home's spacing is fine. Do not carry the Programs spacing over unasked.
+- A browser refresh on any page returns to the top of Home (`site.js`, owner ruling). This was not tested in a real browser.
+- On phones the Home header shows only the logo and menu icon. The owner was asked whether "Talk to RAP" should show there and has not answered.
+
+**2. Customers page (`prototype-ui/customers.html`)**
+
+This page has had almost no owner attention. It is still the early draft: hero ("Need service on your protection plan?") → three claim steps → three tips → six questions → "Ready to file?" band. Last session's only changes were the shared header menu, the footer, and the answer to "Who backs my plan?".
+
+Known before starting:
+- Two answers are placeholders awaiting owner copy: "How long does a claim take?" and "How do I check the status of my claim?".
+- The page has no photo, every section sits on white, and it uses small labels and default spacing throughout, so it looks plainer than Home and Programs. Whether to bring it in line is the owner's call.
+- The header keeps "Call Us" and "File a Claim" buttons here, on purpose. The claim link is https://www.5starservice.net/.
+- The footer link reads "Customer Service" while the header menu reads "Customers". Owner not yet asked.
+- This page is for people who already own a plan. Keep dealer sales copy off it, keep the consumer kiosk link off the site, and never use "FurnitureRx" as a product name. Do not invent coverage, claim timings or claim rules; ask.
+- One of the untracked images is named "A Quick Claim Among Family.png" and may be meant for this page. Ask before using it.
+
+## Update, end of second 2026-11-29 session (still current for the Programs page; it supersedes the Programs table and plan below where they differ)
 
 Full list of rulings: `DECISIONS.md` entry 065.
 
