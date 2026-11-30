@@ -314,6 +314,9 @@ img{max-width:100%;display:block}
 .cov__box .ph{height:100%}
 .cov__col--full{grid-column:1/-1}
 .cov__h{margin-bottom:var(--s-3)}
+.cov__g{font-weight:600;font-size:15px;color:var(--rap-ink);margin-bottom:var(--s-3)}
+.cov__box .ticks{gap:var(--s-2)}
+.cov__box .ticks + .cov__g{margin-top:var(--s-5);padding-top:var(--s-5);border-top:1px solid var(--rap-slate-200)}
 .cov__note{display:none;margin-top:var(--s-2)}
 .cov__ask{margin-top:var(--s-5)}
 
