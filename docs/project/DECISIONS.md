@@ -864,6 +864,18 @@ Owner rulings, all published as made:
 - **Home headings:** Programs section is "Offering Multi-Year Plans & Monthly Subscriptions", Reinsurance section is "Build Family Wealth With Reinsurance"; both eyebrows removed. Hero lead ends "generate more cash without added inventory or overhead."
 - **Refresh:** a browser refresh returns the visitor to the top of the Home page, from any page (`site.js`). Owner accepts that a reader loses their place.
 
+## Decision 066 - Home Cleanup and Customers Page Rebuild (2026-11-30)
+
+Owner rulings, all published as made:
+
+- **Home hero:** "See the programs" opens the Programs page, not the Home section.
+- **Home program cards:** the second paragraph of each card is replaced by a link to Protection Programs (`programs.html#plans`): "See fixed term program details." and "Learn more about our subscription programs."
+- **Home reinsurance copy:** "wealth for your family"; "After covered claims are paid..." is its own paragraph and mentions tax advantaged accounts (owner wording, keep as is).
+- **Home calculator:** heading "Estimate Your Protection Program Profit", a new subhead, and a longer explanatory footnote.
+- **Home how-it-works:** steps 2 and 3 reworded; the "$19.99" price and the "handled in-house" sentence are gone from those steps.
+- **Home spacing:** section padding matches Programs (64 desktop, 48 phone) via `main--snug`. The heading-to-content gap is unchanged.
+- **Customers page rebuilt, content unchanged:** hero with copy left and the owner's photo right ("A Quick Claim Among Family", shown whole), slim trust banner, steps on white, tips on tint with a brass card edge, questions full width and all collapsed, navy "Ready to file?" closing band. Small labels kept; "Questions" becomes "How to get help".
+
 ## Open / Not Yet Decided
 
 The following remain intentionally unresolved:

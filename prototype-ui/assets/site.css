@@ -419,4 +419,14 @@ img{max-width:100%;display:block}
 @media (max-width:1120px){
   .main--snug .sec,.main--snug .sec--hero{padding:var(--s-7) 0}
 }
+/* ---------- Customers page ---------- */
+.heropic{aspect-ratio:16/9;border-radius:var(--radius-md);overflow:hidden;background:var(--rap-ink)}
+.heropic img{width:100%;height:100%;object-fit:cover}
+@media (min-width:1121px){.hero--pic{grid-template-columns:1fr 1.1fr;align-items:center}}
+.card--edge{border-left:3px solid var(--rap-brass)}
+.faq--wide{max-width:none}
+.sec--dark .custband{border-color:var(--rap-ink-700)}
+@media (max-width:1120px){
+  .heropic{max-width:640px}
+}
 @media print{.hdr,.foot,.util{display:none}}
