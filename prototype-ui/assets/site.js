@@ -101,6 +101,25 @@
     });
   }
 
+  /* Shared form helpers (Decision 051), also used by assets/pawproof.js. */
+  var RAP = window.RAP = window.RAP || {};
+  /* A phone number counts when it has 10 to 15 digits. */
+  RAP.phoneOk = function (value) {
+    var digits = value.replace(/[^0-9]/g, '');
+    return digits.length >= 10 && digits.length <= 15;
+  };
+  /* Post a Netlify form in place; resolves on success, rejects otherwise. */
+  RAP.postNetlify = function (form) {
+    return fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(new FormData(form)).toString()
+    }).then(function (r) {
+      if (!r.ok) { throw new Error('send failed'); }
+      return r;
+    });
+  };
+
   /* Contact form -> Netlify Forms. */
   var form = document.getElementById('contact-form');
   if (form) {
@@ -109,20 +128,14 @@
     phone.addEventListener('input', function () { phone.setCustomValidity(''); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var digits = phone.value.replace(/[^0-9]/g, '');
-      if (digits.length < 10 || digits.length > 15) {
+      if (!RAP.phoneOk(phone.value)) {
         phone.setCustomValidity('Enter a valid phone number (10–15 digits).');
         phone.reportValidity();
         return;
       }
       var btn = form.querySelector('button[type="submit"]');
       btn.disabled = true;
-      fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(new FormData(form)).toString()
-      }).then(function (r) {
-        if (!r.ok) { throw new Error('send failed'); }
+      RAP.postNetlify(form).then(function () {
         form.hidden = true;
         done.textContent = 'Thank you — we received your message. The RAP team will follow up.';
         done.hidden = false;
