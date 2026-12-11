@@ -35,8 +35,8 @@
 | `prototype-ui/pawproof.html` | The one site copy of the ad (`#pp-ad`) and the lead form (`#pp-form-view`), inside `#pp-content`. Static, so Netlify detects the form. Works as a standalone page without JavaScript. With JavaScript it redirects to Home with the drawer open. |
 | `prototype-ui/pawproof-thanks.html` | Thank-you page for the no-JavaScript form post (`action`). |
 | `prototype-ui/assets/pawproof.css` | All PawProof styles: ribbon, drawer, ad (`.pp`), form view (`.ppf`). Nothing in `site.css` changes. |
-| `prototype-ui/assets/pawproof.js` | Ribbon, drawer, view switch, form validation and submit, deep link. |
-| `prototype-ui/assets/site.js` | Gains one shared helper, `RAP.postNetlify(form)`, used by the contact form and the PawProof form. Contact form behavior stays identical. |
+| `prototype-ui/assets/pawproof.js` | Ribbon, drawer, view switch, form validation and submit, deep link. Exits when `<dialog>` is unsupported, leaving the ribbon as a link. |
+| `prototype-ui/assets/site.js` | Gains two shared helpers, `RAP.postNetlify(form)` and `RAP.phoneOk(value)`, used by the contact form and the PawProof form. Contact form behavior stays identical. |
 | `prototype-ui/index.html`, `programs.html` | Add the ribbon and the empty `<dialog>`, plus the two asset tags. Nothing else changes. |
 | `docs/campaigns/pawproof-dealer-email.html` | Final email for EmailOctopus. The owner's original in `misc/` is not touched. |
 | `tests/` | Playwright suite (own `package.json`; Netlify does not build it). |
@@ -73,11 +73,14 @@ Without JavaScript the ribbon is a plain link to `pawproof.html`. With JavaScrip
     a.pp-btn[data-pp-view="form"][href="#pp-form-view"]   "Tell me more →"  (two: hero and closing)
   section.ppf#pp-form-view    form view
     a[data-pp-view="ad"][href="#pp-ad"]   "Back to the ad"
+    .ppf__band                            dark band "/// TELL ME MORE ABOUT PAWPROOF" (as in the published mock)
     h2#pp-form-title (tabindex=-1)        "Tell me more about PawProof"
-    form#pp-form name="pawproof-lead" method="POST" action="pawproof-thanks.html"
+    form#pp-form name="pawproof-lead" method="POST" action="/pawproof-thanks.html"
          data-netlify="true" netlify-honeypot="bot-field"
-    p#pp-form-done (hidden, aria-live="polite")
+    p#pp-form-done (hidden, tabindex=-1, aria-live="polite")
 ```
+
+On the standalone page only, a slim dark bar above `#pp-content` links "Risk Assurance Partners" back to `index.html`, so a visitor without JavaScript can return to the site. It is not moved into the drawer.
 
 Form fields (all inside `#pp-form`):
 
@@ -96,19 +99,19 @@ Form fields (all inside `#pp-form`):
 | `utm_source`, `utm_medium`, `utm_campaign`, `utm_content` | hidden | from the deep link | |
 | `page_url` | hidden | page path and query at arrival | |
 
-Visible hint under the pair: `Phone or email: one is enough.` Submit button: `Send to sales`. Privacy line under the button: `We use this only to reply about PawProof.`
+Visible hint under the pair: `Phone or email: one is enough.` Submit button: `Send to sales`. The New chip and all ribbon text stay at 12px or more (type floor). Privacy line under the button: `We use this only to reply about PawProof.`
 
 ## 5. Behavior contract
 
 1. **Ribbon:** fixed to the left edge, vertically centered, 44px wide (24px from 681px to 1120px, where the site gutter is 28px, so it never covers text), z-index 10 (header is 20). At 680px and below it becomes a horizontal pill at the bottom left. Hidden in print.
-2. **Open:** clicking the ribbon fetches `pawproof.html` once, moves `#pp-content` into `#pp-body`, shows the ad view, opens the dialog with `showModal()`, sets `aria-expanded="true"`, moves focus to `#pp-title`, and sets `source=pawproof-ribbon`. If the fetch fails, the browser follows the ribbon link to `pawproof.html`.
+2. **Open:** clicking the ribbon fetches `pawproof.html` once, moves `#pp-content` into `#pp-body`, shows the ad view, opens the dialog with `showModal()`, sets `aria-expanded="true"`, moves focus to `#pp-title`, and sets `source=pawproof-ribbon`. If the fetch fails, the browser goes to `pawproof.html#static`; the `#static` marker stops that page from redirecting back, so there is no loop.
 3. **Drawer:** width `min(680px, 100vw - 48px)`, full height, full width at 680px and below. Slides in from the left (280ms open, 200ms close); opacity only under `prefers-reduced-motion`. Backdrop `rgba(12,23,42,.55)`. The page behind does not scroll while open (`html.pp-lock`, with scrollbar width compensation).
 4. **Close:** X, Esc, or a click on the backdrop. Focus returns to the ribbon; `aria-expanded="false"`; the page scroll is restored.
 5. **Views:** a `[data-pp-view]` control switches between `ad` and `form` inside the same dialog (no second modal). Switching to `form` focuses `first_name`; switching to `ad` focuses `#pp-title`. The drawer scrolls to the top on each switch.
 6. **Validation:** native `required` for names; email pattern; phone 10 to 15 digits when filled; if both email and phone are empty, the email field reports `Please add a phone number or an email so we can reach you.` and nothing is sent.
-7. **Submit:** `RAP.postNetlify(form)` (POST to `/`, urlencoded). While sending, the button is disabled. Success: the form hides and `#pp-form-done` reads `Thanks, {first name}. Our sales team will be in touch shortly.` Error: the typed values stay, the button re-enables, and `#pp-form-done` reads `This didn't send. Please call 1.800.732.5856 or email sales@raptns.com.`
-8. **Deep link (Home only):** `?pawproof=tell-me-more` opens the drawer on the form with `source=pawproof-email`; `?pawproof=open` opens it on the ad. Any `utm_*` values go into the hidden fields and `page_url` keeps the arrival path and query. Then the URL is cleaned with `history.replaceState` to the bare path, so a refresh does not reopen it.
-9. **`pawproof.html` with JavaScript** redirects to `index.html` plus its own query, or `?pawproof=open` when it has none. Without JavaScript it shows the ad and the form, and the form posts to `pawproof-thanks.html`.
+7. **Submit:** names are checked first, then the phone or email rule. `RAP.postNetlify(form)` (POST to `/`, urlencoded). While sending, the button is disabled. Success: the form hides, `#pp-form-done` reads `Thanks, {first name}. Our sales team will be in touch shortly.` and receives focus. Error: the typed values stay, the button re-enables, and `#pp-form-done` reads `This didn't send. Please call 1.800.732.5856 or email sales@raptns.com.`
+8. **Deep link (Home only; ignored on other pages):** `?pawproof=tell-me-more` opens the drawer on the form with `source=pawproof-email`; `?pawproof=open` opens it on the ad with `source=pawproof-ribbon`. Any `utm_*` values go into the hidden fields and `page_url` keeps the arrival path and query. Then the URL is cleaned with `history.replaceState` to the bare path, so a refresh does not reopen it.
+9. **`pawproof.html` with JavaScript and `<dialog>` support** redirects to `index.html` plus its own query, adding `pawproof=open` when the query has no `pawproof` parameter. It does not redirect when the URL ends in `#static` or the browser lacks `<dialog>`; then it behaves like the no-JavaScript page. Without JavaScript it shows the ad and the form, and the form posts to `pawproof-thanks.html`.
 10. **Contact form:** unchanged behavior and messages.
 
 ## 6. Ad port rules (`.pp`)

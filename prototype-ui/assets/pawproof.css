@@ -96,7 +96,6 @@
 .ppf__label{max-width:600px;margin:0 auto;padding:22px var(--pp-pad);font-size:13px;line-height:20px;letter-spacing:3px;font-weight:bold;color:var(--pp-yellow)}
 .ppf__in{max-width:600px;margin:0 auto;padding:36px var(--pp-pad) 48px}
 .ppf__h{font-family:var(--pp-display);font-weight:900;font-size:34px;line-height:38px;letter-spacing:-1px}
-.ppf__intro{margin:12px 0 28px;font-size:17px;line-height:26px;color:var(--pp-body)}
 .ppf .form label{color:var(--pp-ink)}
 .ppf__hint{margin-top:-8px;font-size:14px;line-height:20px;color:var(--pp-body)}
 .ppf .form .btn{min-height:0;padding:17px 34px;border:0;border-radius:4px;background:var(--pp-orange);color:var(--pp-ink);
@@ -120,7 +119,6 @@
 .pp-thanks__h{margin:22px 0 32px;font-family:var(--pp-serif);font-style:italic;font-weight:bold;font-size:42px;line-height:48px;color:var(--pp-cream)}
 @media (max-width:620px){.pp-thanks__h{font-size:30px;line-height:36px}}
 
-/* ribbon and drawer: see below */
 
 /* ribbon and drawer */
 /* ribbon (spec 5.1): fixed tab on the left edge, text reads bottom to top */
@@ -134,14 +132,14 @@
 .pp-tab__txt{color:var(--pp-cream);font-family:var(--pp-sans);font-weight:bold;font-size:13px;line-height:1;letter-spacing:.06em;
   white-space:nowrap;writing-mode:vertical-rl;transform:rotate(180deg)}
 .pp-tab__new{display:inline-block;padding:4px 2px;border-radius:2px;background:var(--pp-yellow);color:var(--pp-ink);
-  font-size:11px;font-weight:bold;text-transform:uppercase}
+  font-size:12px;font-weight:bold;text-transform:uppercase}
 /* 681 to 1120: the site gutter is 28px, so the tab narrows to 24px and stays clear of text */
 @media (min-width:681px) and (max-width:1120px){
   .pp-tab{width:24px;padding:12px 0;gap:8px;box-shadow:inset -3px 0 0 var(--pp-orange),2px 0 12px rgba(0,0,0,.18)}
   .pp-tab:hover{box-shadow:inset -3px 0 0 var(--pp-yellow),2px 0 12px rgba(0,0,0,.18)}
   .pp-tab__mark{font-size:13px;letter-spacing:-2px}
   .pp-tab__txt{font-size:12px}
-  .pp-tab__new{font-size:10px;padding:3px 1px}
+  .pp-tab__new{padding:3px 1px}
 }
 @media (max-width:680px){
   .pp-tab{top:auto;bottom:calc(16px + env(safe-area-inset-bottom, 0px));transform:none;width:auto;max-width:calc(100vw - 16px);min-height:44px;

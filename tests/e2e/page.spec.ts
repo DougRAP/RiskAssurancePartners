@@ -11,7 +11,7 @@ test.describe('static HTML of pawproof.html', () => {
 
     const formTag = html.match(/<form\b[^>]*>/g)?.find((tag) => /name="pawproof-lead"/.test(tag)) ?? '';
     expect(formTag, 'form name="pawproof-lead"').not.toBe('');
-    for (const attr of ['id="pp-form"', 'method="POST"', 'data-netlify="true"', 'netlify-honeypot="bot-field"', 'action="pawproof-thanks.html"']) {
+    for (const attr of ['id="pp-form"', 'method="POST"', 'data-netlify="true"', 'netlify-honeypot="bot-field"', 'action="/pawproof-thanks.html"']) {
       expect(formTag, attr).toContain(attr);
     }
     for (const name of LEAD_FIELDS) expect(html, `field ${name}`).toContain(`name="${name}"`);

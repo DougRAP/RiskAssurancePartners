@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>location.replace('index.html' + (location.search || '?pawproof=open'));</script>
+<script>if (location.hash !== '#static' && window.HTMLDialogElement) { var q = location.search; if (!/[?&]pawproof=/.test(q)) { q += (q ? '&' : '?') + 'pawproof=open'; } location.replace('index.html' + q); }</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>PawProof | Risk Assurance Partners</title>
@@ -105,9 +105,8 @@
     </div>
     <div class="ppf__in">
       <h2 class="ppf__h" id="pp-form-title" tabindex="-1">Tell me more about PawProof</h2>
-      <p class="ppf__intro">Leave your details and our sales team will get back to you.</p>
 
-      <form class="form" id="pp-form" name="pawproof-lead" method="POST" action="pawproof-thanks.html" data-netlify="true" netlify-honeypot="bot-field">
+      <form class="form" id="pp-form" name="pawproof-lead" method="POST" action="/pawproof-thanks.html" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="pawproof-lead">
         <input type="hidden" name="source" value="pawproof-page">
         <input type="hidden" name="utm_source" value="">
@@ -129,7 +128,7 @@
           <p class="ppf__privacy">We use this only to reply about PawProof.</p>
         </div>
       </form>
-      <p class="ppf__done" id="pp-form-done" hidden aria-live="polite"></p>
+      <p class="ppf__done" id="pp-form-done" tabindex="-1" hidden aria-live="polite"></p>
     </div>
   </section>
 

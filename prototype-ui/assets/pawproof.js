@@ -6,7 +6,7 @@
 
   var tab = document.getElementById('pp-tab');
   var dialog = document.getElementById('pp-drawer');
-  if (!tab || !dialog || typeof dialog.showModal !== 'function') { return; }
+  if (!tab || !dialog || !window.HTMLDialogElement || typeof dialog.showModal !== 'function') { return; }
 
   var root = document.documentElement;
   var body = document.getElementById('pp-body');
@@ -89,7 +89,7 @@
         focusView(view);
       });
     }, function () {
-      location.href = 'pawproof.html';
+      location.href = 'pawproof.html#static'; /* #static: the page must not redirect back here */
     });
   }
 
@@ -97,7 +97,7 @@
     if (!dialog.open || closing) { return; }
     closing = true;
     dialog.classList.remove('is-in');
-    afterSlide(function () { dialog.close(); });
+    afterSlide(function () { if (closing) { dialog.close(); } });
   }
 
   /* Runs on every close, including a forced Esc close that skipped close(). */
@@ -164,6 +164,7 @@
     var email = field('email');
     var phone = field('phone');
     clearContactErrors();
+    if (!field('first_name').checkValidity() || !field('last_name').checkValidity()) { form().reportValidity(); return; }
     if (!email.value.trim() && !phone.value.trim()) { reject(email, MSG.reach); return; }
     if (phone.value.trim() && !window.RAP.phoneOk(phone.value)) { reject(phone, MSG.phone); return; }
     if (!form().checkValidity()) { form().reportValidity(); return; }
@@ -187,6 +188,7 @@
     var done = document.getElementById('pp-form-done');
     done.textContent = text;
     done.hidden = false;
+    done.focus();
   }
 
   /* ---------- ribbon and deep link ---------- */
@@ -207,16 +209,16 @@
     });
   }
 
-  /* ?pawproof=tell-me-more opens the form, ?pawproof=open the ad; the URL is then cleaned
-     so a refresh does not reopen the drawer. */
+  /* Home only: ?pawproof=tell-me-more opens the form (email), ?pawproof=open the ad;
+     the URL is then cleaned so a refresh does not reopen the drawer. */
   function openFromDeepLink() {
+    if (!/(^|\/)(index\.html)?$/.test(location.pathname)) { return; }
     var params = new URLSearchParams(location.search);
     var mode = params.get('pawproof');
     if (mode !== 'tell-me-more' && mode !== 'open') { return; }
     UTM_KEYS.forEach(function (key) { tracking[key] = params.get(key) || ''; });
     history.replaceState(null, '', location.pathname);
-    var fromEmail = mode === 'tell-me-more' || tracking.utm_source !== '';
-    open(mode === 'open' ? 'ad' : 'form', fromEmail ? 'pawproof-email' : 'pawproof-ribbon');
+    if (mode === 'tell-me-more') { open('form', 'pawproof-email'); } else { open('ad', 'pawproof-ribbon'); }
   }
 
   enhanceRibbon();

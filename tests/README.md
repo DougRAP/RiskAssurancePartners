@@ -48,6 +48,7 @@ the static half of `page.spec`) run on `desktop` only.
 | `page.spec.ts` | Spec 3, 4.2, 5.9 and 6: `pawproof.html` source (Netlify form and every field), works without JavaScript, redirects to Home with JavaScript, `pawproof-thanks.html`, the two contrast colors. |
 | `a11y.spec.ts` | Spec 8: axe scan with no serious or critical violations for the drawer (ad and form views, scoped to `#pp-drawer`) and for `pawproof.html` served without scripts. |
 | `email.spec.ts` | Spec 7: `docs/campaigns/pawproof-dealer-email.html` merge tags, no old address, deep links, mailto fallback, Outlook hardening, contrast colors, owner copy. |
+| `robustness.spec.ts` | Review fixes: no redirect loop when the drawer content cannot be fetched, ribbon stays a link without `<dialog>`, `pawproof.html` with any query opens the drawer, deep link only on Home, `source` attribution, focus on First name and on the thanks message, 12px chip. |
 
 Shared helpers (opening the drawer, filling the lead form, capturing POST bodies, forcing a
 failed send) live in `e2e/helpers.ts`.
