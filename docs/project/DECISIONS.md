@@ -888,6 +888,7 @@ From the owner call of 2026-12-11. The owner left the wording and the integratio
 - **Ad copy:** the owner's words stay as written on both copies; only two small label colors changed for contrast. The owner owns the offer terms.
 - **Two copies:** `prototype-ui/pawproof.html` (site) and `docs/campaigns/pawproof-dealer-email.html` (email). A copy change means updating both.
 - **Tests:** a Playwright suite now lives in `tests/` (run `cd tests && npx playwright test`).
+- **Phone field (owner request during the local test, 2026-12-11):** digits only, exactly 10, formatted as (000) 000-0000 while typing; a pasted +1 is dropped; fewer than 10 digits shows "Enter a 10 digit phone number." The contact form is unchanged.
 - **Build details approved by Adrian (2026-12-11):** ribbon 24px wide between 681 and 1120px so it never covers text; the dark "TELL ME MORE ABOUT PAWPROOF" band above the form stays (it was in the published mock) and the unapproved intro line is removed; the no-JavaScript page has a small bar back to Home; the campaign email lives in `docs/campaigns/`; no first-visit peek animation.
 
 ## Open / Not Yet Decided
