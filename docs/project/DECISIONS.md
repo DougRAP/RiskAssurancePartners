@@ -876,6 +876,19 @@ Owner rulings, all published as made:
 - **Home spacing:** section padding matches Programs (64 desktop, 48 phone) via `main--snug`. The heading-to-content gap is unchanged.
 - **Customers page rebuilt, content unchanged:** hero with copy left and the owner's photo right ("A Quick Claim Among Family", shown whole), slim trust banner, steps on white, tips on tint with a brass card edge, questions full width and all collapsed, navy "Ready to file?" closing band. Small labels kept; "Questions" becomes "How to get help".
 
+## Decision 067 - PawProof Ribbon, Drawer, Lead Form and Campaign Email (2026-12-11)
+
+From the owner call of 2026-12-11. The owner left the wording and the integration approach to Adrian. Full contract: `docs/design/PAWPROOF_SPEC.md`.
+
+- **Two uses of one ad:** the owner's PawProof dealer ad goes out as an EmailOctopus campaign and also lives on the site.
+- **On the site:** a narrow ribbon fixed to the left edge of Home and Programs (not Customers) opens a drawer that slides out from the left over the page and shows the whole ad, with its own scroll and an X. It never opens by itself, except when a visitor arrives from the email's button.
+- **Ribbon label:** "New: PawProof coverage", reading bottom to top, "New" as a yellow chip. Chosen after a five-discipline review (marketing, conversion, buyer psychology, UX writing, product). On 2027-02-09 it becomes "PawProof coverage".
+- **Tell me more:** opens a lead form instead of an email window. Required: first and last name, plus phone or email (one is enough). Optional: store, website, message. Netlify form `pawproof-lead`; notifications go to **sales@raptns.com** (not ddebonville@).
+- **Same behavior in email and site:** email clients cannot open pop-ups, so the email's button opens `raptns.com/?pawproof=tell-me-more` with the drawer already on the form. A hidden `source` field records `pawproof-email` or `pawproof-ribbon`.
+- **Ad copy:** the owner's words stay as written on both copies; only two small label colors changed for contrast. The owner owns the offer terms.
+- **Two copies:** `prototype-ui/pawproof.html` (site) and `docs/campaigns/pawproof-dealer-email.html` (email). A copy change means updating both.
+- **Tests:** a Playwright suite now lives in `tests/` (run `cd tests && npx playwright test`).
+
 ## Open / Not Yet Decided
 
 The following remain intentionally unresolved:

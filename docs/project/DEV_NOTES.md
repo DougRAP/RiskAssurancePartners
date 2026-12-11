@@ -87,3 +87,15 @@ pages for stale "no transport / nothing stored / static prototype" code
 comments and remove them — economics-gate.html's access-form script header
 carries an explicit REMINDER marker; the contact-form, propose-a-topic, and
 leave-a-message script comments say the same thing and go in the same sweep.
+
+## PawProof (2026-12-11): two copies of the ad, label date, form notification
+
+- **Two copies of the same ad:** `prototype-ui/pawproof.html` (site drawer) and
+  `docs/campaigns/pawproof-dealer-email.html` (EmailOctopus). A copy change
+  means updating both.
+- **2027-02-09:** change the ribbon label from "New: PawProof coverage" to
+  "PawProof coverage" in `index.html` and `programs.html` (visible text and
+  `aria-label`).
+- **Netlify:** after the first deploy, add an email notification for the form
+  `pawproof-lead` to sales@raptns.com and send one real test submission. The
+  hidden `source` field says `pawproof-email` or `pawproof-ribbon`.

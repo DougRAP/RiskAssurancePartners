@@ -6,6 +6,17 @@
 
 **Background file:** `PROGRAM_SELECTION_BACKGROUND.md` is the owner's background on how dealers wrongly choose programs. It is context only and must not be published as site copy. It is local only by owner ruling (git-ignored, never commit or push it); if it is missing on this machine, ask the owner.
 
+## PawProof (added 2026-12-11)
+
+Built from the owner call of 2026-12-11; contract in `docs/design/PAWPROOF_SPEC.md`, ruling in DECISIONS 067.
+
+- **Site:** a "New: PawProof coverage" ribbon on the left edge of Home and Programs opens a drawer with the owner's ad (`prototype-ui/pawproof.html`, loaded into the drawer on first open). "Tell me more" switches the drawer to the Netlify form `pawproof-lead`. Styles in `assets/pawproof.css`, behavior in `assets/pawproof.js`; `site.js` provides the shared `RAP.postNetlify` and `RAP.phoneOk` helpers.
+- **Email:** `docs/campaigns/pawproof-dealer-email.html` is the version to paste into EmailOctopus (Templates, Code your own). Its buttons open `https://raptns.com/?pawproof=tell-me-more&utm_...`. Do not send it before the site form is live and tested.
+- **After deploy:** in Netlify, Forms, add an email notification for `pawproof-lead` to sales@raptns.com, then send one real test submission.
+- **Two copies of the ad:** a copy change means editing both files above.
+- **2027-02-09:** change the ribbon label to "PawProof coverage" (one string in `index.html` and `programs.html`, plus the `aria-label`).
+- **Tests:** `cd tests && npm install && npx playwright test` (uses the installed Edge; see `tests/README.md`).
+
 ## Next session (written 2026-11-30): Home cleanup, then the Customers page
 
 **State at handoff:** everything is committed and published. Last commit `8f3ea4e` on `ground-up`, also pushed to `main`. The only untracked files are owner-supplied images that nobody has been asked to use yet (four PNGs and `wine-to-gold-hero.webp` in `prototype-ui/assets/`, plus `wireframes/hero.jpg`); leave them alone until the owner says what they are for.
@@ -150,6 +161,8 @@ FurnitureRx (kiosk.furniturerx.net) is the owner's direct-to-consumer brand. Kee
 
 The whole Netlify site is password-protected and sends a no-index header. An agent cannot view the deployed pages (every URL returns 401). Verify locally instead.
 
+**Update 2026-12-11:** the site is now live at https://raptns.com with the Netlify password removed. The no-index header (`netlify.toml`) and the robots meta tag are still on, so search engines are told not to index it; removing them is the owner's call.
+
 ## The build
 
 Static HTML, no framework, no build step. Netlify publishes `prototype-ui/`.
@@ -158,7 +171,9 @@ Static HTML, no framework, no build step. Netlify publishes `prototype-ui/`.
 - `prototype-ui/programs.html`: programs page. **Redesign in progress**: hero and coverage tabs done, the rest is the old body. See "Programs page: state and plan".
 - `prototype-ui/customers.html`: customer service / file a claim. **Not yet redesigned**; same sync only.
 - `prototype-ui/assets/site.css`: the one shared stylesheet.
-- `prototype-ui/assets/site.js`: mobile menu, comparison calculator, contact form.
+- `prototype-ui/assets/site.js`: mobile menu, comparison calculator, contact form, shared form helpers.
+- `prototype-ui/pawproof.html`, `pawproof-thanks.html`, `assets/pawproof.css`, `assets/pawproof.js`: the PawProof ribbon, drawer and lead form (see "PawProof" above).
+- `tests/`: Playwright acceptance suite (own `package.json`; not published).
 - `prototype-ui/assets/img/`: published images, WebP only, two widths each. The logo is the owner's `rap-logo-blue-arrow.png` from `C:/Newco/Logo/` (2026-11-28): `logo-*.webp` in the header, and `logo-light-*.webp` in the navy footer, an agent-made copy with the wordmark and tagline turned white.
 - `wireframes/home-wireframe.html`: the greyscale wireframe the home page was built from. Reference only; not published.
 - `deferred-pages/`: Newswire, Market Intelligence, Research, gated calculator, Admin. Parked.
@@ -224,6 +239,8 @@ cd prototype-ui && python -m http.server 8123 --bind 127.0.0.1      # run in bac
 "/c/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --disable-gpu --hide-scrollbars \
   --window-size=1280,9000 --screenshot="<scratchpad>/f.png" "http://127.0.0.1:8123/index.html"
 ```
+
+Automated checks: `cd tests && npx playwright test` runs the acceptance suite against a local server (installed Edge, no browser download).
 
 Crop the region you changed with PIL and look at it. Check 1280 wide for desktop and about 600 for mobile; widths below about 500px are unreliable and the owner's phone is the authority. Shell heredocs containing apostrophes fail in this environment: write a short Python script to the scratchpad and run it, or use `python -c` with care. `gh` is not installed. LF → CRLF warnings on commit are expected.
 
