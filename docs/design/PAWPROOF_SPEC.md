@@ -24,7 +24,7 @@
 | Ribbon pages | Home and Programs. Not Customers. |
 | Opening | Click only. Opens by itself only from the email deep link. No peek, no looping animation. |
 | Ad on the site | Owner copy unchanged. Two label colors fixed for contrast. Email-only parts removed. |
-| Leads | Netlify form `pawproof-lead`. Notification goes to sales@raptns.com (set in the Netlify UI after deploy). |
+| Leads | Netlify form `pawproof-lead`. Notification goes to salesteam@raptns.com (set in the Netlify UI after deploy). |
 | One form, two doors | Site: the drawer switches to the form. Email: the button opens `https://raptns.com/?pawproof=tell-me-more&utm_...`, which opens the drawer on the form. |
 | Ribbon label lifecycle | On 2027-02-09 the label becomes `PawProof coverage` (drop "New:"). |
 

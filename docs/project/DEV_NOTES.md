@@ -97,5 +97,5 @@ leave-a-message script comments say the same thing and go in the same sweep.
   "PawProof coverage" in `index.html` and `programs.html` (visible text and
   `aria-label`).
 - **Netlify:** after the first deploy, add an email notification for the form
-  `pawproof-lead` to sales@raptns.com and send one real test submission. The
+  `pawproof-lead` to salesteam@raptns.com and send one real test submission. The
   hidden `source` field says `pawproof-email` or `pawproof-ribbon`.

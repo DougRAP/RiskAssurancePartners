@@ -12,7 +12,7 @@ Built from the owner call of 2026-12-11; contract in `docs/design/PAWPROOF_SPEC.
 
 - **Site:** a "New: PawProof coverage" ribbon on the left edge of Home and Programs opens a drawer with the owner's ad (`prototype-ui/pawproof.html`, loaded into the drawer on first open). "Tell me more" switches the drawer to the Netlify form `pawproof-lead`. Styles in `assets/pawproof.css`, behavior in `assets/pawproof.js`; `site.js` provides the shared `RAP.postNetlify` and `RAP.phoneOk` helpers.
 - **Email:** `docs/campaigns/pawproof-dealer-email.html` is the version to paste into EmailOctopus (Templates, Code your own). Its buttons open `https://raptns.com/?pawproof=tell-me-more&utm_...`. Do not send it before the site form is live and tested.
-- **After deploy:** in Netlify, Forms, add an email notification for `pawproof-lead` to sales@raptns.com, then send one real test submission.
+- **Live since 2026-12-11:** Netlify detected `pawproof-lead`; the email notification goes to salesteam@raptns.com for any form (the inbox must confirm Netlify's verification email once). A TEST submission ("TEST Claude") was sent on 2026-12-11 and can be deleted in Netlify.
 - **Two copies of the ad:** a copy change means editing both files above.
 - **2027-02-09:** change the ribbon label to "PawProof coverage" (one string in `index.html` and `programs.html`, plus the `aria-label`).
 - **Tests:** `cd tests && npm install && npx playwright test` (uses the installed Edge; see `tests/README.md`).
