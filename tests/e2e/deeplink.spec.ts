@@ -23,7 +23,11 @@ for (const path of ['/index.html', '/']) {
     test('a reload after the deep link does not reopen the drawer', async ({ page }) => {
       await page.goto(path + query('tell-me-more'));
       await expectOpen(ui(page).drawer);
-      await page.reload({ waitUntil: 'networkidle' });
+      await expect(page).not.toHaveURL(/pawproof=/);
+      await page.reload();
+      await expect(page).not.toHaveURL(/pawproof=/);
+      await expect(ui(page).tab).toHaveAttribute('role', 'button'); // pawproof.js has run
+      await page.waitForTimeout(500);
       await expectClosed(ui(page).drawer);
     });
 
@@ -40,7 +44,9 @@ for (const path of ['/index.html', '/']) {
 }
 
 test('without a pawproof query the drawer stays closed', async ({ page }) => {
-  await page.goto('/index.html?utm_source=emailoctopus', { waitUntil: 'networkidle' });
+  await page.goto('/index.html?utm_source=emailoctopus');
+  await expect(ui(page).tab).toHaveAttribute('role', 'button'); // pawproof.js has run
+  await page.waitForTimeout(500);
   await expect(ui(page).tab).toBeVisible();
   await expectClosed(ui(page).drawer);
 });

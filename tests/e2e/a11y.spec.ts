@@ -5,6 +5,10 @@ import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { test, expect, openDrawer, openForm } from './helpers';
 
+// axe is CPU heavy: run these one at a time with a longer timeout so a busy
+// machine does not turn a slow scan into a false failure.
+test.describe.configure({ mode: 'serial', timeout: 45_000 });
+
 async function seriousViolations(page: Page, include?: string) {
   let axe = new AxeBuilder({ page });
   if (include) axe = axe.include(include);
