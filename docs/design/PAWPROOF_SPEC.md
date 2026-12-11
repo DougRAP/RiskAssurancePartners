@@ -91,7 +91,7 @@ Form fields (all inside `#pp-form`):
 | `first_name` | text, autocomplete given-name | required | First name |
 | `last_name` | text, autocomplete family-name | required | Last name |
 | `email` | email, autocomplete email, pattern `[^@\s]+@[^@\s]+\.[A-Za-z]{2,}` | phone or email | Email |
-| `phone` | tel, autocomplete tel, inputmode numeric, placeholder `(000) 000 0000` | phone or email; digits only, exactly 10, formatted as `(000) 000 0000` while typing; a pasted leading `+1` is dropped | Phone |
+| `phone` | tel, autocomplete tel, inputmode numeric, placeholder `(000) 000-0000` | phone or email; digits only, exactly 10, formatted as `(000) 000-0000` while typing; a pasted leading `+1` is dropped | Phone |
 | `store` | text, autocomplete organization | optional | Store name (optional) |
 | `website` | text, autocomplete url | optional, accepts `mystore.com` | Website (optional) |
 | `message` | textarea | optional | Anything you want us to know? |

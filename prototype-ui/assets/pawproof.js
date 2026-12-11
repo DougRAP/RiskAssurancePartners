@@ -155,19 +155,19 @@
     field('phone').setCustomValidity('');
   }
 
-  /* A pasted +1 country code is dropped: 1 800 555 1234 becomes 800 555 1234. */
+  /* A pasted +1 country code is dropped: +1 800 555 1234 becomes (800) 555-1234. */
   function phoneDigits(value) {
     var d = value.replace(/[^0-9]/g, '');
     if (d.length === 11 && d.charAt(0) === '1') { d = d.slice(1); }
     return d.slice(0, 10);
   }
 
-  /* Digits only, at most 10, shown as (000) 000 0000 while typing (owner request). */
+  /* Digits only, at most 10, shown as (000) 000-0000 while typing (owner request). */
   function formatPhone(d) {
     if (d.length === 0) { return ''; }
     if (d.length <= 3) { return '(' + d; }
     if (d.length <= 6) { return '(' + d.slice(0, 3) + ') ' + d.slice(3); }
-    return '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + ' ' + d.slice(6);
+    return '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6);
   }
 
   function formatPhoneField() {
