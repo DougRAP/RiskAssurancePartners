@@ -1,0 +1,123 @@
+/* ============================================================
+   PawProof: ad (.pp), form view (.ppf), standalone page (.pp-page),
+   ribbon and drawer. Every rule is scoped so nothing leaks into
+   the rest of the site. Spec: docs/design/PAWPROOF_SPEC.md
+   ============================================================ */
+
+/* ad (.pp) */
+/* campaign tokens (owner colors and fonts, spec section 6), shared by the ad, the form view and the standalone page */
+.pp, .ppf, .pp-page{
+  --pp-ink:#17130F; --pp-ink-hover:#2A241E;
+  --pp-orange:#FF4F12; --pp-orange-hover:#FF6A33;
+  --pp-yellow:#FFC531; --pp-cream:#FFF3E0; --pp-white:#FFFFFF;
+  --pp-label:#6E665D;   /* "WITH THE PLAN YOU SELL NOW", contrast fix */
+  --pp-rust:#B8380A;    /* "PICTURE THIS", contrast fix */
+  --pp-grey:#8A8178;    /* the "No." quote, as in the ad */
+  --pp-body:#4A433C; --pp-foot:#A89F94;
+  --pp-serif:Georgia,"Times New Roman",serif;
+  --pp-display:"Arial Black","Helvetica Neue",Arial,sans-serif;
+  --pp-sans:Arial,Helvetica,sans-serif;
+  --pp-pad:40px;
+}
+
+.pp{font-family:var(--pp-sans);color:var(--pp-ink);background:var(--pp-ink)}
+.pp__band{background:var(--pp-ink)}
+.pp__in{max-width:600px;margin:0 auto;padding:0 var(--pp-pad)}
+.pp__band--hero .pp__in{padding-top:44px;padding-bottom:48px}
+.pp__band--story{background:var(--pp-cream)}
+.pp__band--story .pp__in{padding-top:46px;padding-bottom:46px}
+.pp__band--points{background:var(--pp-white)}
+.pp__band--points .pp__in{padding-top:46px;padding-bottom:40px}
+.pp__band--close{background:var(--pp-orange)}
+.pp__band--close .pp__in{padding-top:46px;padding-bottom:48px}
+.pp__band--foot .pp__in{padding-top:30px;padding-bottom:40px;font-size:12px;line-height:20px;color:var(--pp-foot)}
+
+.pp-mark{color:var(--pp-orange);font-family:var(--pp-display);font-weight:900;letter-spacing:-2px;font-size:20px}
+.pp-eyebrow{font-size:13px;line-height:20px;letter-spacing:3px;font-weight:bold;color:var(--pp-yellow)}
+.pp-quote{margin-top:22px;font-family:var(--pp-serif);font-style:italic;font-weight:bold;font-size:42px;line-height:48px;color:var(--pp-cream)}
+.pp-quote:focus,.ppf__h:focus{outline:none}
+.pp-yes{margin-top:6px;font-family:var(--pp-display);font-weight:900;font-size:132px;line-height:126px;letter-spacing:-5px;color:var(--pp-orange)}
+.pp-cta{margin-top:20px}
+.pp-intro{margin-top:26px;font-size:18px;line-height:28px;color:var(--pp-cream)}
+.pp-intro strong{color:var(--pp-yellow)}
+
+.pp-btn{display:inline-block;padding:17px 34px;border-radius:4px;font-family:var(--pp-display);font-weight:900;font-size:17px;line-height:24px;
+  text-decoration:none;background:var(--pp-orange);color:var(--pp-ink);transition:background .12s}
+.pp-btn:hover{background:var(--pp-orange-hover)}
+.pp-btn:focus-visible{outline:3px solid var(--pp-yellow);outline-offset:3px}
+.pp-btn--dark{background:var(--pp-ink);color:var(--pp-cream)}
+.pp-btn--dark:hover{background:var(--pp-ink-hover)}
+.pp-btn--dark:focus-visible{outline-color:var(--pp-ink)}
+
+.pp-label{font-size:12px;line-height:18px;letter-spacing:3px;font-weight:bold}
+.pp-label--story{color:var(--pp-rust)}
+.pp-h3{font-family:var(--pp-display);font-weight:900;font-size:34px;line-height:38px;letter-spacing:-1px;color:var(--pp-ink)}
+.pp-label + .pp-h3{margin-top:10px}
+.pp-story{margin-top:18px;font-family:var(--pp-serif);font-size:19px;line-height:30px;color:var(--pp-ink)}
+
+.pp-cards{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+.pp-card{padding:24px 22px;border:2px solid var(--pp-ink);background:var(--pp-white)}
+.pp-card--yes{background:var(--pp-ink)}
+.pp-card__k{font-size:12px;line-height:18px;letter-spacing:2px;font-weight:bold;color:var(--pp-label)}
+.pp-card__q{margin-top:10px;font-family:var(--pp-display);font-weight:900;font-size:30px;line-height:36px;color:var(--pp-grey)}
+.pp-card__t{margin-top:10px;font-size:15px;line-height:24px;color:var(--pp-body)}
+.pp-card--yes .pp-card__k{color:var(--pp-yellow)}
+.pp-card--yes .pp-card__q{color:var(--pp-orange)}
+.pp-card--yes .pp-card__t{color:var(--pp-cream)}
+
+.pp-points{margin-top:14px}
+.pp-points li{display:grid;grid-template-columns:84px 1fr;padding:20px 0;border-bottom:2px solid var(--pp-ink)}
+.pp-points li:last-child{border-bottom:0}
+.pp-num{font-family:var(--pp-display);font-weight:900;font-size:46px;line-height:46px;letter-spacing:-2px;color:var(--pp-orange)}
+.pp-pt__h{font-size:19px;line-height:25px;font-weight:bold;color:var(--pp-ink)}
+.pp-pt__t{margin-top:5px;font-size:15px;line-height:23px;color:var(--pp-body)}
+
+.pp-close__t{margin-top:14px;font-size:17px;line-height:26px;color:var(--pp-ink)}
+.pp__band--close .pp-cta{margin-top:26px}
+
+@media (max-width:620px){
+  .pp, .ppf, .pp-page{--pp-pad:24px}
+  .pp-quote{font-size:30px;line-height:36px}
+  .pp-yes{font-size:92px;line-height:92px}
+  .pp-h3, .ppf__h{font-size:27px;line-height:32px}
+  .pp-points li{grid-template-columns:62px 1fr}
+  .pp-num{font-size:36px}
+  .pp-story{font-size:18px;line-height:28px}
+  .pp-cards{grid-template-columns:1fr;gap:14px}
+}
+
+/* form view (.ppf) */
+.ppf{font-family:var(--pp-sans);color:var(--pp-ink);background:var(--pp-white)}
+.ppf__back{max-width:600px;margin:0 auto;padding:16px var(--pp-pad)}
+.ppf__back a{font-size:14px;line-height:20px;font-weight:bold;color:var(--pp-ink);text-decoration:underline;text-underline-offset:3px}
+.ppf__back a::before{content:"\2190\00a0"}
+.ppf__back a:focus-visible{outline:2px solid var(--pp-ink);outline-offset:3px}
+.ppf__band{background:var(--pp-ink)}
+.ppf__label{max-width:600px;margin:0 auto;padding:22px var(--pp-pad);font-size:13px;line-height:20px;letter-spacing:3px;font-weight:bold;color:var(--pp-yellow)}
+.ppf__in{max-width:600px;margin:0 auto;padding:36px var(--pp-pad) 48px}
+.ppf__h{font-family:var(--pp-display);font-weight:900;font-size:34px;line-height:38px;letter-spacing:-1px}
+.ppf__intro{margin:12px 0 28px;font-size:17px;line-height:26px;color:var(--pp-body)}
+.ppf .form label{color:var(--pp-ink)}
+.ppf__hint{margin-top:-8px;font-size:14px;line-height:20px;color:var(--pp-body)}
+.ppf .form .btn{min-height:0;padding:17px 34px;border:0;border-radius:4px;background:var(--pp-orange);color:var(--pp-ink);
+  font-family:var(--pp-display);font-weight:900;font-size:17px;line-height:24px}
+.ppf .form .btn:hover{background:var(--pp-orange-hover)}
+.ppf .form .btn:focus-visible{outline:3px solid var(--pp-ink);outline-offset:3px}
+.ppf .form .btn:disabled{opacity:.6;cursor:progress}
+.ppf__privacy{margin-top:12px;font-size:13px;line-height:20px;color:var(--pp-label)}
+.ppf__done{font-size:17px;line-height:26px;color:var(--pp-ink)}
+
+/* standalone page (pawproof.html without JavaScript, pawproof-thanks.html) */
+.pp-page{background:var(--pp-ink)}
+.pp-page__bar{background:var(--pp-ink);border-bottom:1px solid #2A241E}
+.pp-page__brand{display:block;max-width:600px;margin:0 auto;padding:22px var(--pp-pad);font-family:var(--pp-sans);font-size:12px;line-height:18px;
+  letter-spacing:3px;font-weight:bold;text-transform:uppercase;color:var(--pp-cream);text-decoration:none}
+.pp-page__brand:hover{color:var(--pp-yellow)}
+.pp-page__brand:focus-visible{outline:2px solid var(--pp-yellow);outline-offset:2px}
+.pp-page .ppf{border-top:8px solid var(--pp-orange)}
+.pp-thanks{background:var(--pp-ink);font-family:var(--pp-sans)}
+.pp-thanks__in{max-width:600px;margin:0 auto;padding:64px var(--pp-pad) 96px}
+.pp-thanks__h{margin:22px 0 32px;font-family:var(--pp-serif);font-style:italic;font-weight:bold;font-size:42px;line-height:48px;color:var(--pp-cream)}
+@media (max-width:620px){.pp-thanks__h{font-size:30px;line-height:36px}}
+
+/* ribbon and drawer: see below */
