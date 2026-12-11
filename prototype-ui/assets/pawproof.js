@@ -14,7 +14,7 @@
   var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
   var MSG = {
     reach: 'Please add a phone number or an email so we can reach you.',
-    phone: 'Enter a valid phone number (10 to 15 digits).',
+    phone: 'Enter a 10 digit phone number.',
     failed: "This didn't send. Please call 1.800.732.5856 or email sales@raptns.com.",
     thanks: function (name) { return 'Thanks, ' + name + '. Our sales team will be in touch shortly.'; }
   };
@@ -58,6 +58,7 @@
     });
     form().addEventListener('submit', onSubmit);
     form().addEventListener('input', clearContactErrors);
+    field('phone').addEventListener('input', formatPhoneField);
   }
 
   /* ---------- views ---------- */
@@ -154,6 +155,26 @@
     field('phone').setCustomValidity('');
   }
 
+  /* A pasted +1 country code is dropped: 1 800 555 1234 becomes 800 555 1234. */
+  function phoneDigits(value) {
+    var d = value.replace(/[^0-9]/g, '');
+    if (d.length === 11 && d.charAt(0) === '1') { d = d.slice(1); }
+    return d.slice(0, 10);
+  }
+
+  /* Digits only, at most 10, shown as (000) 000 0000 while typing (owner request). */
+  function formatPhone(d) {
+    if (d.length === 0) { return ''; }
+    if (d.length <= 3) { return '(' + d; }
+    if (d.length <= 6) { return '(' + d.slice(0, 3) + ') ' + d.slice(3); }
+    return '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + ' ' + d.slice(6);
+  }
+
+  function formatPhoneField() {
+    var phone = field('phone');
+    phone.value = formatPhone(phoneDigits(phone.value));
+  }
+
   function reject(input, message) {
     input.setCustomValidity(message);
     input.reportValidity();
@@ -166,7 +187,7 @@
     clearContactErrors();
     if (!field('first_name').checkValidity() || !field('last_name').checkValidity()) { form().reportValidity(); return; }
     if (!email.value.trim() && !phone.value.trim()) { reject(email, MSG.reach); return; }
-    if (phone.value.trim() && !window.RAP.phoneOk(phone.value)) { reject(phone, MSG.phone); return; }
+    if (phone.value.trim() && phoneDigits(phone.value).length !== 10) { reject(phone, MSG.phone); return; }
     if (!form().checkValidity()) { form().reportValidity(); return; }
     send();
   }

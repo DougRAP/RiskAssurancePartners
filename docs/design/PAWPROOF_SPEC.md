@@ -36,7 +36,7 @@
 | `prototype-ui/pawproof-thanks.html` | Thank-you page for the no-JavaScript form post (`action`). |
 | `prototype-ui/assets/pawproof.css` | All PawProof styles: ribbon, drawer, ad (`.pp`), form view (`.ppf`). Nothing in `site.css` changes. |
 | `prototype-ui/assets/pawproof.js` | Ribbon, drawer, view switch, form validation and submit, deep link. Exits when `<dialog>` is unsupported, leaving the ribbon as a link. |
-| `prototype-ui/assets/site.js` | Gains two shared helpers, `RAP.postNetlify(form)` and `RAP.phoneOk(value)`, used by the contact form and the PawProof form. Contact form behavior stays identical. |
+| `prototype-ui/assets/site.js` | Gains two shared helpers: `RAP.postNetlify(form)` (used by both forms) and `RAP.phoneOk(value)` (contact form). Contact form behavior stays identical. |
 | `prototype-ui/index.html`, `programs.html` | Add the ribbon and the empty `<dialog>`, plus the two asset tags. Nothing else changes. |
 | `docs/campaigns/pawproof-dealer-email.html` | Final email for EmailOctopus. The owner's original in `misc/` is not touched. |
 | `tests/` | Playwright suite (own `package.json`; Netlify does not build it). |
@@ -91,7 +91,7 @@ Form fields (all inside `#pp-form`):
 | `first_name` | text, autocomplete given-name | required | First name |
 | `last_name` | text, autocomplete family-name | required | Last name |
 | `email` | email, autocomplete email, pattern `[^@\s]+@[^@\s]+\.[A-Za-z]{2,}` | phone or email | Email |
-| `phone` | tel, autocomplete tel | phone or email; if filled, 10 to 15 digits | Phone |
+| `phone` | tel, autocomplete tel, inputmode numeric, placeholder `(000) 000 0000` | phone or email; digits only, exactly 10, formatted as `(000) 000 0000` while typing; a pasted leading `+1` is dropped | Phone |
 | `store` | text, autocomplete organization | optional | Store name (optional) |
 | `website` | text, autocomplete url | optional, accepts `mystore.com` | Website (optional) |
 | `message` | textarea | optional | Anything you want us to know? |
@@ -108,7 +108,7 @@ Visible hint under the pair: `Phone or email: one is enough.` Submit button: `Se
 3. **Drawer:** width `min(680px, 100vw - 48px)`, full height, full width at 680px and below. Slides in from the left (280ms open, 200ms close); opacity only under `prefers-reduced-motion`. Backdrop `rgba(12,23,42,.55)`. The page behind does not scroll while open (`html.pp-lock`, with scrollbar width compensation).
 4. **Close:** X, Esc, or a click on the backdrop. Focus returns to the ribbon; `aria-expanded="false"`; the page scroll is restored.
 5. **Views:** a `[data-pp-view]` control switches between `ad` and `form` inside the same dialog (no second modal). Switching to `form` focuses `first_name`; switching to `ad` focuses `#pp-title`. The drawer scrolls to the top on each switch.
-6. **Validation:** native `required` for names; email pattern; phone 10 to 15 digits when filled; if both email and phone are empty, the email field reports `Please add a phone number or an email so we can reach you.` and nothing is sent.
+6. **Validation:** native `required` for names; email pattern; phone exactly 10 digits when filled (`Enter a 10 digit phone number.`); if both email and phone are empty, the email field reports `Please add a phone number or an email so we can reach you.` and nothing is sent.
 7. **Submit:** names are checked first, then the phone or email rule. `RAP.postNetlify(form)` (POST to `/`, urlencoded). While sending, the button is disabled. Success: the form hides, `#pp-form-done` reads `Thanks, {first name}. Our sales team will be in touch shortly.` and receives focus. Error: the typed values stay, the button re-enables, and `#pp-form-done` reads `This didn't send. Please call 1.800.732.5856 or email sales@raptns.com.`
 8. **Deep link (Home only; ignored on other pages):** `?pawproof=tell-me-more` opens the drawer on the form with `source=pawproof-email`; `?pawproof=open` opens it on the ad with `source=pawproof-ribbon`. Any `utm_*` values go into the hidden fields and `page_url` keeps the arrival path and query. Then the URL is cleaned with `history.replaceState` to the bare path, so a refresh does not reopen it.
 9. **`pawproof.html` with JavaScript and `<dialog>` support** redirects to `index.html` plus its own query, adding `pawproof=open` when the query has no `pawproof` parameter. It does not redirect when the URL ends in `#static` or the browser lacks `<dialog>`; then it behaves like the no-JavaScript page. Without JavaScript it shows the ad and the form, and the form posts to `pawproof-thanks.html`.

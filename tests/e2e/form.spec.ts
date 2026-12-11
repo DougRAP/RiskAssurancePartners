@@ -108,6 +108,6 @@ test('a failed send keeps the values and offers phone and email', async ({ page 
   await expect(u.done).toHaveText(MSG.leadError);
   await expect(u.submit).toBeEnabled();
   await expect(u.field('first_name')).toHaveValue('Jane');
-  await expect(u.field('phone')).toHaveValue('8005551234');
+  await expect(u.field('phone')).toHaveValue('(800) 555 1234');
   await expect(u.form).toBeVisible();
 });
