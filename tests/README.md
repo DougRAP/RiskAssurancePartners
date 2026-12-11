@@ -41,7 +41,7 @@ the static half of `page.spec`) run on `desktop` only.
 | File | Covers |
 |---|---|
 | `regression.spec.ts` | What exists today: contact form (submit, 5 digit phone, failed send), calculator, Programs coverage tabs, header nav on all three pages, no console errors, no ribbon on Customers. Must always be green. |
-| `ribbon.spec.ts` | Spec 4.1 and 5.1: ribbon on Home and Programs, text and aria-label, link without JavaScript, button attributes with JavaScript, left edge position, 44px and 32px widths, below the header and under its z-index, vertical text, phone pill, hidden in print. |
+| `ribbon.spec.ts` | Spec 4.1 and 5.1: ribbon on Home and Programs, text and aria-label, link without JavaScript, button attributes with JavaScript, left edge position, 44px and 24px widths, never covering page text at 1024 and 768, below the header and under its z-index, vertical text, phone pill, hidden in print. |
 | `drawer.spec.ts` | Spec 5.2 to 5.4: opens on click, Enter and Space; ad content without email-only parts; focus on `#pp-title`; `html.pp-lock`; closes with X, Escape and backdrop with focus back on the ribbon; width limits on desktop and phone. |
 | `form.spec.ts` | Spec 4.2 and 5.5 to 5.7: view switch both ways, form copy, validation (names, phone or email, phone digits), POST body fields, success and error messages. |
 | `deeplink.spec.ts` | Spec 5.8: `?pawproof=tell-me-more` and `?pawproof=open` on `/index.html` and `/`, hidden UTM fields, `source`, `page_url`, URL cleaned, no reopen after reload. |

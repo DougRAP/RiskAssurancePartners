@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/pawproof.css">
 </head>
 <body>
 
@@ -37,6 +38,17 @@
     <label class="burger" for="navtoggle" role="button" tabindex="0" aria-label="Menu"><span></span></label>
   </div>
 </header>
+<a class="pp-tab" id="pp-tab" href="pawproof.html" aria-label="New: PawProof coverage. Opens dealer ad panel">
+  <span class="pp-tab__mark" aria-hidden="true">///</span>
+  <span class="pp-tab__txt"><span class="pp-tab__new">New<span class="sr">:</span></span> PawProof coverage</span>
+</a>
+<dialog class="pp-drawer" id="pp-drawer" aria-label="PawProof">
+  <div class="pp-drawer__bar">
+    <p class="pp-drawer__h">Risk Assurance Partners</p>
+    <button class="pp-drawer__x" type="button" data-pp-close aria-label="Close PawProof">&times;</button>
+  </div>
+  <div class="pp-drawer__body" id="pp-body"></div>
+</dialog>
 
 <main class="main--snug">
 
@@ -420,5 +432,6 @@
 </footer>
 
 <script src="assets/site.js"></script>
+<script src="assets/pawproof.js"></script>
 </body>
 </html>

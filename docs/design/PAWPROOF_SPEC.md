@@ -100,7 +100,7 @@ Visible hint under the pair: `Phone or email: one is enough.` Submit button: `Se
 
 ## 5. Behavior contract
 
-1. **Ribbon:** fixed to the left edge, vertically centered, 44px wide (32px from 681px to 1120px), z-index 10 (header is 20). At 680px and below it becomes a horizontal pill at the bottom left. Hidden in print.
+1. **Ribbon:** fixed to the left edge, vertically centered, 44px wide (24px from 681px to 1120px, where the site gutter is 28px, so it never covers text), z-index 10 (header is 20). At 680px and below it becomes a horizontal pill at the bottom left. Hidden in print.
 2. **Open:** clicking the ribbon fetches `pawproof.html` once, moves `#pp-content` into `#pp-body`, shows the ad view, opens the dialog with `showModal()`, sets `aria-expanded="true"`, moves focus to `#pp-title`, and sets `source=pawproof-ribbon`. If the fetch fails, the browser follows the ribbon link to `pawproof.html`.
 3. **Drawer:** width `min(680px, 100vw - 48px)`, full height, full width at 680px and below. Slides in from the left (280ms open, 200ms close); opacity only under `prefers-reduced-motion`. Backdrop `rgba(12,23,42,.55)`. The page behind does not scroll while open (`html.pp-lock`, with scrollbar width compensation).
 4. **Close:** X, Esc, or a click on the backdrop. Focus returns to the ribbon; `aria-expanded="false"`; the page scroll is restored.

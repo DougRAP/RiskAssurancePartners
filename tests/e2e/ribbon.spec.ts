@@ -59,13 +59,27 @@ test.describe('ribbon layout, desktop', () => {
     expect(Math.abs(b.width - 44)).toBeLessThanOrEqual(1);
   });
 
-  test('32px wide at 1024', async ({ page }) => {
+  test('24px wide at 1024', async ({ page }) => {
     await page.setViewportSize({ width: 1024, height: 768 });
     await page.goto('/index.html');
     const b = await box(ui(page).tab);
     expect(b.x).toBe(0);
-    expect(Math.abs(b.width - 32)).toBeLessThanOrEqual(1);
+    expect(Math.abs(b.width - 24)).toBeLessThanOrEqual(1);
   });
+
+  for (const width of [1024, 768]) {
+    test(`does not cover page text at ${width}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      for (const path of ['/index.html', '/programs.html']) {
+        await page.goto(path);
+        const tab = await box(ui(page).tab);
+        const text = await box(page.locator('.sec--hero .wrap').first());
+        const contentLeft = text.x + (await page.locator('.sec--hero .wrap').first()
+          .evaluate((el) => parseFloat(getComputedStyle(el).paddingLeft)));
+        expect(tab.x + tab.width, path).toBeLessThan(contentLeft);
+      }
+    });
+  }
 
   test('stays still on scroll and under the header', async ({ page }) => {
     await page.goto('/index.html');
